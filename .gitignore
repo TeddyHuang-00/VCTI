@@ -1,6 +1,7 @@
 plans/
 .codex
 dist/
+apps/miniapp/dist-h5/
 .astro/
 node_modules/
 apps/web/public/fonts/*.ttf

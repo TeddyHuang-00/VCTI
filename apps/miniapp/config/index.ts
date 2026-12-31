@@ -10,13 +10,14 @@ const __dirname = path.dirname(__filename);
 
 const SHARED_SRC = path.resolve(__dirname, "../../../packages/shared/src");
 const MINIAPP_ROOT = path.resolve(__dirname, "..");
+const outputRoot = process.env.TARO_ENV === "h5" ? "dist-h5" : "dist";
 const ASSETS_SRC = path.resolve(MINIAPP_ROOT, "src/assets");
-const ASSETS_DEST = path.resolve(MINIAPP_ROOT, "dist/assets");
+const ASSETS_DEST = path.resolve(MINIAPP_ROOT, outputRoot, "assets");
 
 export default defineConfig({
   projectName: "VCTI",
   sourceRoot: "src",
-  outputRoot: "dist",
+  outputRoot,
   framework: "react",
   jsMinimizer: "esbuild",
   // H5 reads the design ratio even when both targets use logical CSS pixels.
@@ -72,7 +73,7 @@ export default defineConfig({
           // Remove miniprogramRoot from project.config.json — the dist/ directory
           // IS the miniprogram root, and miniprogram-ci's code analysis fails when
           // miniprogramRoot is set to "./" (CodeDataFileHelper can't find app.json).
-          const configPath = path.resolve(MINIAPP_ROOT, "dist/project.config.json");
+          const configPath = path.resolve(MINIAPP_ROOT, outputRoot, "project.config.json");
           if (fs.existsSync(configPath)) {
             const config = JSON.parse(fs.readFileSync(configPath, "utf-8"));
             delete config.miniprogramRoot;

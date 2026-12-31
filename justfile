@@ -49,7 +49,7 @@ MINIAPP_BUN := "bun run --cwd " + MINIAPP_ROOT + " --bun"
 @clean:
     rm -rf dist node_modules .astro \
       ./{{ WEB_ROOT }}/dist ./{{ WEB_ROOT }}/node_modules ./{{ WEB_ROOT }}/.astro \
-      ./{{ MINIAPP_ROOT }}/dist ./{{ MINIAPP_ROOT }}/node_modules
+      ./{{ MINIAPP_ROOT }}/dist ./{{ MINIAPP_ROOT }}/dist-h5 ./{{ MINIAPP_ROOT }}/node_modules
 
 @cache-clean-font:
     rm -rf {{ FONT_CACHE_DIR }}
@@ -113,6 +113,10 @@ lint-miniapp: install assets
 [group("miniapp")]
 dev-miniapp: install assets
     {{ MINIAPP_BUN }} taro build --type h5 --watch
+
+[group("miniapp")]
+build-h5: install assets
+    NODE_ENV=production {{ MINIAPP_BUN }} taro build --type h5
 
 [group("miniapp")]
 build-miniapp: install assets
