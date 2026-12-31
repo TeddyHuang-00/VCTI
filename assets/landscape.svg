@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="320" viewBox="0 0 1040 320">
+  <title>开发者山谷</title>
+  <defs>
+    <g id="pine">
+      <path fill="#59796f" d="M-3 2L-1-50 4-3 4 2Z"/>
+      <path fill="#508e7b" d="M0-120L-21-66-12-67-33-29-25-31-41-9 0-18 39-11 25-38 31-35 14-69 20-67Z"/>
+      <path fill="#286357" d="M0-120L20-67 14-69 31-35 25-38 39-11 0-18Z"/>
+      <path fill="#8db5a1" d="M0-120L-21-66 0-78M-13-67L-33-29 0-48 0-73"/>
+      <path fill="#3d7669" d="M0-78L20-67 0-120M0-48L31-35 14-69 0-73"/>
+    </g>
+    <g id="cloud">
+      <path fill="#e3edeb" d="M0 0L17-13 34-13 57-33 81-31 99-16 122-16 146 0Z"/>
+      <path fill="#f0f5f3" d="M0 0L17-13 34-13 57-33 81-31 65-17 72-11 52 0Z"/>
+    </g>
+    <g id="shrub">
+      <path fill="#81af81" d="M0 0L-31-7-47-39-12-24-10-54 4-29 35-44 29-16 44-19 31-3Z"/>
+      <path fill="#528d70" d="M0 0L-47-39-17-13-10-54 4-9 35-44 16-8 44-19 31-3Z"/>
+    </g>
+    <g id="stone">
+      <path fill="#8baba4" d="M0 0L7-16 24-20 42-14 52 1 28 5Z"/>
+      <path fill="#bdd0c0" d="M0 0L7-16 24-20 32-12 19 1Z"/>
+      <path fill="#6c938d" d="M19 1L32-12 42-14 52 1 28 5Z"/>
+    </g>
+  </defs>
+  <circle fill="#ffdf92" cx="751" cy="108" r="64"/>
+  <path fill="#ffecb9" d="M692 83A64 64 0 0 1 813 92L746 69Z"/>
+  <use href="#cloud" transform="translate(74 84) scale(.86)"/>
+  <use href="#cloud" transform="translate(307 49) scale(.47)"/>
+  <use href="#cloud" transform="translate(772 84) scale(.97)"/>
+  <use href="#cloud" transform="translate(878 122) scale(.42)"/>
+  <path fill="#e5f2ed" d="M32 230L185 136 220 163 321 65 375 119 402 95 466 158 626 96 689 151 734 124 884 203 1017 241Z"/>
+  <path fill="#cfe8e3" d="M224 167L321 65 285 156 308 139 277 193M307 193L402 95 383 164M522 169L626 96 611 152 671 202M682 174L734 124 770 161 760 178"/>
+  <path fill="#b6d8cf" d="M20 243L128 188 203 180 279 163 387 210 539 188 688 204 803 125 850 168 891 150 1023 248Z"/>
+  <path fill="#d5e8de" d="M620 221L803 125 766 192 828 181 891 150 865 202 953 229Z"/>
+  <path fill="#c0dfd2" d="M320 65L341 86 355 113 333 99 319 107 310 94 284 105Z"/>
+  <path fill="#fcfcf7" d="M321 65L352 96 332 90 320 100 312 88 285 104Z"/>
+  <g fill="none" stroke="#629789" stroke-width="3" stroke-linecap="round">
+    <path d="M219 65L229 71 239 61M244 42L250 46 257 39M854 91L862 96 872 89"/>
+  </g>
+  <g fill="none" stroke="#659e93" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
+    <path transform="translate(396 69) rotate(-12)" d="M-10-9L-20 0-10 9M5-16L-5 16M10-9L20 0 10 9"/>
+    <path transform="translate(668 47) rotate(12)" d="M-8-14C-20-14-9 0-22 0-9 0-20 14-8 14M8-14C20-14 9 0 22 0 9 0 20 14 8 14"/>
+  </g>
+  <path fill="#9ac5b2" d="M17 246L140 201 331 221 452 205 657 233 816 185 923 197 1024 247 887 261 204 265Z"/>
+  <path fill="#d9e8c9" d="M7 249L221 220 411 230 631 209 1028 249 877 273 713 280 628 304 382 297 269 279 116 270Z"/>
+  <path fill="#b4d3b0" d="M7 249L214 226 135 255 280 277 117 270M303 280L427 272 390 294M1028 249L887 241 789 266 688 271 619 303 713 280 877 273"/>
+  <path fill="#c6dfbc" d="M253 243L399 253 565 233 677 262 463 279 536 293 390 293M539 311L669 287 721 299 615 309"/>
+  <path fill="#edf2da" d="M385 275L463 266 538 276 450 283M661 257L766 249 730 263M170 253L208 246 246 257"/>
+  <use href="#pine" transform="translate(79 237) scale(.73)"/>
+  <use href="#pine" transform="translate(114 229) scale(1.01)"/>
+  <use href="#pine" transform="translate(934 234) scale(1.1)"/>
+  <use href="#pine" transform="translate(975 235) scale(.68)"/>
+  <use href="#shrub" transform="translate(102 245) scale(.79)"/>
+  <use href="#shrub" transform="translate(44 247) scale(.43)"/>
+  <use href="#shrub" transform="translate(962 246) scale(.73)"/>
+  <use href="#stone" transform="translate(61 249) scale(.8)"/>
+  <use href="#stone" transform="translate(919 255) scale(.85)"/>
+  <use href="#stone" transform="translate(898 259) scale(.5)"/>
+  <use href="#stone" transform="translate(308 273) scale(.42)"/>
+  <use href="#stone" transform="translate(576 297) scale(.38)"/>
+  <use href="#stone" transform="translate(597 299) scale(.27)"/>
+  <path fill="#609877" d="M135 258L123 244 137 249 142 237 143 251 157 242 149 258M757 271L748 258 763 264 771 248 769 265 781 259 771 271M392 289L387 277 395 284 405 275 401 288"/>
+  <g fill="#e8a745">
+    <path d="M292 135L296 147 306 149 296 153 292 164 288 153 278 149 288 146Z"/>
+    <path d="M880 150L883 157 891 160 883 162 880 171 877 162 870 160 877 157Z"/>
+  </g>
+</svg>
