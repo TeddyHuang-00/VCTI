@@ -26,12 +26,12 @@
       <stop offset=".55" stop-color="#65331d"/>
       <stop offset="1" stop-color="#9d4b20"/>
     </linearGradient>
-    <linearGradient id="lens" x2=".85" y2=".7">
+    <linearGradient id="visor" x2=".85" y2=".7">
       <stop stop-color="#10172b"/>
       <stop offset=".55" stop-color="#183458"/>
       <stop offset="1" stop-color="#355989"/>
     </linearGradient>
-    <linearGradient id="shine" x2=".85" y2=".7">
+    <linearGradient id="visorRim" x2=".85" y2=".7">
       <stop stop-color="#537994"/>
       <stop offset=".55" stop-color="#98c1e6"/>
       <stop offset="1" stop-color="#6a9dcc"/>
@@ -106,8 +106,8 @@
     <rect fill="#293b5d" x="69" y="71" width="67" height="33" rx="9"/>
     <rect fill="#122039" x="67" y="73" width="66" height="33" rx="10"/>
     <path fill="#2e4565" d="M69 81L79 75 100 92 86 102 70 98Z"/>
-    <rect fill="url(#shine)" x="78" y="71" width="63" height="34" rx="10"/>
-    <rect fill="url(#lens)" x="82" y="75" width="55" height="26" rx="7"/>
+    <rect fill="url(#visorRim)" x="78" y="71" width="63" height="34" rx="10"/>
+    <rect fill="url(#visor)" x="82" y="75" width="55" height="26" rx="7"/>
     <path fill="#4a6b8f" d="M85 87Q85 79 90 79H124L98 87Z"/>
     <rect fill="#b7e2fa" x="127" y="77" width="4" height="2" rx="1"/>
   </g>

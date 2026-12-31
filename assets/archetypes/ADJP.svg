@@ -2,9 +2,9 @@
   <title>实用主义提示词专家</title>
   <defs>
     <linearGradient id="skin" x2=".85" y2=".7">
-      <stop stop-color="#c96043"/>
-      <stop offset=".55" stop-color="#ffb475"/>
-      <stop offset="1" stop-color="#ffd697"/>
+      <stop stop-color="#dc684d"/>
+      <stop offset=".55" stop-color="#ffb579"/>
+      <stop offset="1" stop-color="#ffda99"/>
     </linearGradient>
     <linearGradient id="gold" x2=".85" y2=".7">
       <stop stop-color="#f37b13"/>

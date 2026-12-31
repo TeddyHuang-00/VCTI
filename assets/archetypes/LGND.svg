@@ -27,7 +27,7 @@
       <stop offset="1" stop-color="#8d4b1b"/>
     </linearGradient>
   </defs>
-  <ellipse fill="#142c45" cx="119" cy="237" rx="66" ry="5" opacity=".09"/>
+  <ellipse fill="#142c45" cx="119" cy="237" rx="66" ry="6" opacity=".09"/>
   <path fill="#ffec88" d="M13 87L166 65 163 167 47 217 80 162 18 155 95 124Z"/>
   <path fill="#fff7bf" d="M15 121L86 108 123 157 31 196 63 155Z"/>
   <path fill="#ffcf49" d="M8 73L126 61 135 80M16 100L75 90 57 103M16 152L62 143 70 160M22 178L73 164 59 182M39 47L95 43 100 51Z"/>

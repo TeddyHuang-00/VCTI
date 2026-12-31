@@ -32,7 +32,7 @@
       <stop offset="1" stop-color="#c344a7"/>
     </linearGradient>
   </defs>
-  <ellipse fill="#213855" cx="134" cy="233" rx="97" ry="8" opacity=".10"/>
+  <ellipse fill="#142c45" cx="134" cy="233" rx="97" ry="6" opacity=".09"/>
   <g transform="translate(27 90) scale(0.72)">
     <path fill="none" stroke="#21354c" stroke-width="4" d="M-9 -10L-15 -15M9 -10L15 -15M-11 0L-20 -4M11 0L20 -4M-10 8L-17 14M10 8L17 14M-5 -9L-8 -21M5 -9L8 -21"/>
     <ellipse fill="#21354c" cx="0" cy="0" rx="14" ry="16"/>

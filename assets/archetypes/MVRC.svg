@@ -11,7 +11,7 @@
       <stop offset=".55" stop-color="#572e22"/>
       <stop offset="1" stop-color="#995127"/>
     </linearGradient>
-    <linearGradient id="denim" x2=".85" y2=".7">
+    <linearGradient id="greyDenim" x2=".85" y2=".7">
       <stop stop-color="#1b293e"/>
       <stop offset=".55" stop-color="#394b61"/>
       <stop offset="1" stop-color="#566881"/>
@@ -46,10 +46,10 @@
   </g>
   <path fill="#152338" d="M73 204Q64 196 68 190L81 188 96 193 103 209Z"/>
   <path fill="#16253a" d="M94 164L158 167 176 203Q181 219 167 224L147 224 135 216Q129 231 113 232L98 228 76 211 77 192Z"/>
-  <path fill="url(#denim)" d="M126 177L156 171Q168 180 174 202L173 214 168 219 144 218 131 208Z"/>
+  <path fill="url(#greyDenim)" d="M126 177L156 171Q168 180 174 202L173 214 168 219 144 218 131 208Z"/>
   <path fill="#51627a" d="M134 182L155 177 171 200Q162 196 146 203Z"/>
   <path fill="#203145" d="M127 189L143 212 158 217 147 222 133 217Z"/>
-  <path fill="url(#denim)" d="M96 169L131 177 141 209Q143 224 128 228L112 229 93 217 80 198Z"/>
+  <path fill="url(#greyDenim)" d="M96 169L131 177 141 209Q143 224 128 228L112 229 93 217 80 198Z"/>
   <path fill="#27384e" d="M82 190L98 174 95 198 110 228 79 208Z"/>
   <path fill="#51647a" d="M104 181L124 181 138 205Q117 204 110 213Z"/>
   <path fill="#34475c" d="M106 215L115 209Q132 204 138 211L134 222 116 225Z"/>

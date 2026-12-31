@@ -2,9 +2,9 @@
   <title>上帝视角者</title>
   <defs>
     <linearGradient id="skin" x2=".85" y2=".7">
-      <stop stop-color="#c96043"/>
-      <stop offset=".55" stop-color="#ffb475"/>
-      <stop offset="1" stop-color="#ffd697"/>
+      <stop stop-color="#dc684d"/>
+      <stop offset=".55" stop-color="#ffb579"/>
+      <stop offset="1" stop-color="#ffda99"/>
     </linearGradient>
     <linearGradient id="metal" x2=".85" y2=".7">
       <stop stop-color="#8ab5ce"/>
@@ -27,7 +27,7 @@
       <stop offset="1" stop-color="#f4ffff"/>
     </linearGradient>
   </defs>
-  <ellipse fill="#213855" cx="123" cy="242" rx="43" ry="8" opacity=".10"/>
+  <ellipse fill="#142c45" cx="123" cy="242" rx="43" ry="6" opacity=".09"/>
   <path fill="#7dafbd" d="M99 133L53 134 31 116 52 117 20 97 13 85 44 93 20 75 7 48 61 67 84 83Z"/>
   <path fill="#b9e4e8" d="M95 119L59 107 26 74 8 48 61 67 82 83M79 123L34 104 19 90 53 101M74 133L47 129 32 117 56 121Z"/>
   <path fill="#ddf5f3" d="M12 50L61 67 81 81 56 76Z"/>
