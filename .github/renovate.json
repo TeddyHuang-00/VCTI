@@ -3,6 +3,13 @@
   "extends": ["config:recommended", ":automergeAll"],
   "packageRules": [
     {
+      "description": "Review React majors in the miniapp against Taro’s renderer peer range",
+      "matchFileNames": ["apps/miniapp/package.json"],
+      "matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
       "groupName": "Expressive Code",
       "matchPackageNames": ["@expressive-code/**", "astro-expressive-code"]
     }
