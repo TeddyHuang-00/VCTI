@@ -1,24 +1,102 @@
 /* biome-ignore lint/correctness/noUnknownTypeSelector: WeChat uses page as the root element. */
-page {
-  --color-bg: #f5f2ef;
-  --color-white: #ffffff;
-  --color-ink: #000000;
-  --color-sand: #f5f5f5;
-  --color-mist: #f6f6f6;
-  --color-warmgray: #777169;
-  --color-graphite: #4e4e4e;
-  --color-stone: #f5f2ef;
-
-  background-color: var(--color-bg);
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
+page,
+.vcti {
+  background: #f9faf6;
+  color: #152f32;
+  font:
+    16px / 1.65 -apple-system,
     "PingFang SC",
-    "Helvetica Neue",
     "Microsoft YaHei",
     sans-serif;
-  color: var(--color-ink);
-  -webkit-font-smoothing: antialiased;
-  font-size: 16px;
-  line-height: 1.6;
+}
+
+.vcti {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 0 5% 32px;
+}
+
+.vcti .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vcti .btn {
+  width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  min-height: 44px;
+  margin: 0;
+  border-radius: 40px;
+  background: #fff;
+  border: 1px solid #cfddd7;
+  color: #40565a;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.vcti .btn::after {
+  border: 0;
+}
+
+.vcti .btn[disabled] {
+  opacity: 0.45;
+}
+
+.vcti .btn.primary {
+  color: #fff;
+  background: #11766b;
+  border-color: #11766b;
+}
+
+.vcti .btn.quiet {
+  padding: 0 3px;
+  color: #40565a;
+  background: transparent;
+  border: none;
+}
+
+.vcti .eyebrow {
+  font:
+    bold 11px / 1.6 Arial,
+    sans-serif;
+  letter-spacing: 2px;
+  color: #11766b;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.vcti .note {
+  color: #5a706f;
+  font-size: 13px;
+}
+
+.vcti .paper {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #dce5df;
+}
+
+.vcti .code {
+  color: #11766b;
+  font:
+    bold 21px / 1.5 Arial,
+    sans-serif;
+  letter-spacing: 2px;
+}
+
+.vcti .quote {
+  text-wrap: balance;
+  margin-top: 15px;
+  color: #075b55;
+  font:
+    bold 16px / 1.7 "Songti SC",
+    "Noto Serif CJK SC",
+    serif;
 }

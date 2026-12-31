@@ -1,0 +1,37 @@
+.catalog {
+  text-align: center;
+  padding-top: 32px;
+}
+
+.catalog .note {
+  margin-top: 8px;
+}
+
+.catalog .group {
+  margin: 28px 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.catalog .collection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.catalog .btn.tile {
+  flex-direction: column;
+  border-radius: 16px;
+  border-color: #dce5df;
+  padding: 18px 4px;
+  font-size: 13px;
+  width: 100%;
+}
+
+.catalog .portrait {
+  width: 100%;
+  height: 32vw;
+  max-height: 180px;
+  margin-bottom: 8px;
+}

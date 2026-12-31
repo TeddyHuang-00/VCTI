@@ -1,213 +1,226 @@
-import { Button as TaroButton, Text, View } from "@tarojs/components";
+import { Button, Image, Text, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import {
-  canCompleteQuestionnaire,
   createInitialQuestionnaireState,
   getAssessmentFromState,
   getCurrentQuestion,
   getQuestionnaireProgress,
+  type QuestionnaireState,
   questionnaireReducer,
+  restoreSession,
 } from "@vcti/shared/app/questionnaire/session";
-import { likertLabels, serializeDimensionScores } from "@vcti/shared/domain/vcti";
-import type { ChoiceQuestion } from "@vcti/shared/domain/vcti/types";
-import { useEffect, useMemo, useReducer } from "react";
+import {
+  likertLabels,
+  PERSONALITY_CODES,
+  serializeDimensionScores,
+} from "@vcti/shared/domain/vcti";
+import { useEffect, useReducer, useRef } from "react";
 import "./index.scss";
 
-const DOT_TONES: Record<number, { bg: string; text: string }> = {
-  [-1]: { bg: "#d95c4f", text: "#b04439" },
-  0: { bg: "#d9d5d0", text: "#7f7a73" },
-  1: { bg: "#4e9a67", text: "#3f7d54" },
-};
+const key = "vcti:progress:2";
 
-function getTone(value: number) {
-  return DOT_TONES[Math.sign(value)] ?? DOT_TONES[0];
+function loadProgress() {
+  try {
+    const saved = restoreSession(Taro.getStorageSync(key));
+    if (saved) return saved;
+  } catch {
+    // Local storage is optional.
+  }
+  return createInitialQuestionnaireState();
 }
 
-const DOT_SIZES: Record<number, number> = {
-  [-3]: 24,
-  [-2]: 20,
-  [-1]: 16,
-  0: 12,
-  1: 16,
-  2: 20,
-  3: 24,
-};
-
-function getDotSize(value: number) {
-  return DOT_SIZES[value] ?? 16;
+function saveProgress(state?: QuestionnaireState) {
+  try {
+    if (state) Taro.setStorageSync(key, state);
+    else Taro.removeStorageSync(key);
+  } catch {
+    // Keep the test usable with full or disabled storage.
+  }
 }
 
-function LikertDots({
-  value,
-  onSelect,
-}: {
-  value?: number;
-  onSelect: (nextValue: number) => void;
-}) {
-  return (
-    <View className="likert-dots">
-      {likertLabels.map((option) => {
-        const selected = value === option.value;
-        const tone = getTone(option.value);
-        const size = getDotSize(option.value);
-        return (
-          <View
-            key={option.value}
-            className={`likert-dot ${selected ? "likert-dot--selected" : ""}`}
-            onClick={() => onSelect(option.value)}
-          >
-            <View className="likert-dot__circle-wrap">
-              <View
-                className="likert-dot__circle"
-                style={{
-                  width: `${size}px`,
-                  height: `${size}px`,
-                  backgroundColor: tone.bg,
-                  ...(selected ? { boxShadow: `0 0 0 2px ${tone.bg}40` } : {}),
-                }}
-              />
-            </View>
-            <Text className={`likert-dot__label ${selected ? "likert-dot__label--selected" : ""}`}>
-              {option.label}
-            </Text>
-          </View>
-        );
-      })}
-    </View>
-  );
-}
-
-function ChoiceInput({
-  choices,
-  value,
-  onSelect,
-}: {
-  choices: ChoiceQuestion["choices"];
-  value?: number;
-  onSelect: (nextValue: number) => void;
-}) {
-  return (
-    <View className="choice-options">
-      {choices.map((choice) => {
-        const selected = value === choice.value;
-        return (
-          <View
-            key={choice.value}
-            className={`choice-option ${selected ? "choice-option--selected" : ""}`}
-            onClick={() => onSelect(choice.value)}
-          >
-            <Text className="choice-option__label">{choice.label}</Text>
-            {choice.hint && <Text className="choice-option__hint">{choice.hint}</Text>}
-          </View>
-        );
-      })}
-    </View>
-  );
+function about() {
+  Taro.showModal({
+    title: "测试说明",
+    content:
+      "回想最近一次开发经历，按平时的做法作答。每个维度包含四道陈述题和一道场景题，平分时以场景选择决定字母。\n\n进度仅保存在本机，完成或重新开始后清除。分享链接仅包含类型和四维得分。",
+    confirmText: "知道了",
+    confirmColor: "#11766b",
+    showCancel: false,
+  });
 }
 
 export default function IndexPage() {
-  const [state, dispatch] = useReducer(questionnaireReducer, undefined, () =>
-    createInitialQuestionnaireState()
-  );
-  const progress = getQuestionnaireProgress(state);
-  const currentQuestion = getCurrentQuestion(state);
-  const currentValue = state.answers[currentQuestion.id];
-  const canFinish = canCompleteQuestionnaire(state);
-  const result = useMemo(
-    () => (canFinish ? getAssessmentFromState(state) : null),
-    [canFinish, state]
-  );
+  const [state, dispatch] = useReducer(questionnaireReducer, undefined, loadProgress);
+  const { answered, total } = getQuestionnaireProgress(state);
+  const current = getCurrentQuestion(state);
+  const value = state.answers[current.id];
+  const last = state.currentIndex === total - 1;
+  const lastTap = useRef(0);
 
   useEffect(() => {
-    if (!state.completed || !result) return;
-    const query = serializeDimensionScores(result);
-    Taro.redirectTo({ url: `/pages/result/index?${query}` });
-  }, [result, state.completed]);
+    if (state.started && answered) saveProgress(state);
+  }, [state, answered]);
+
+  function choose(next: number) {
+    const now = Date.now();
+    if (now - lastTap.current < 210) return;
+    lastTap.current = now;
+    dispatch({ type: "answer", questionId: current.id, value: next });
+  }
+
+  async function restart() {
+    const { confirm } = await Taro.showModal({
+      title: "重新开始测试？",
+      content: "这会清除本次作答记录，并重新排列题目。",
+      confirmColor: "#11766b",
+      confirmText: "重新开始",
+    });
+    if (confirm) {
+      saveProgress();
+      dispatch({ type: "restart" });
+      dispatch({ type: "start" });
+    }
+  }
+
+  async function finish() {
+    if (answered < total) return;
+    const query = serializeDimensionScores(getAssessmentFromState(state));
+    try {
+      await Taro.redirectTo({ url: `/pages/result/index?${query}` });
+      saveProgress();
+    } catch {
+      Taro.showToast({ title: "无法打开结果，请重试", icon: "none" });
+    }
+  }
 
   return (
-    <View className="page-questionnaire">
-      <View className="hero">
-        <View className="hero__badge">VCTI</View>
-        <Text className="hero__title">Vibe-Coder{"\n"}Type Indicator</Text>
-        <Text className="hero__desc">20 道题，约 3 分钟，破译你的编程人格暗码。</Text>
+    <View className="vcti test-page">
+      <View className="row mast">
+        <View className="wordmark">
+          <Image mode="aspectFit" className="mark" src="/assets/archetypes/mark.png" />
+          VCTI
+        </View>
+        <Button
+          className="btn quiet"
+          onClick={() => Taro.navigateTo({ url: "/pages/types/index" })}
+        >
+          人格图鉴
+        </Button>
+        <Button className="btn quiet" onClick={about}>
+          测试说明
+        </Button>
       </View>
-
-      <View className="card">
-        <View className="card__header">
-          <View>
-            <Text className="card__label">VCTI 量表</Text>
-            <Text className="card__title">回答下列陈述</Text>
+      {!state.started ? (
+        <View className="intro">
+          <View className="eyebrow">Vibe-Coder Type Indicator</View>
+          <View className="headline">
+            你是哪种<Text className="accent">编程人格</Text>？
           </View>
-          <TaroButton className="btn-reset" onClick={() => dispatch({ type: "restart" })}>
-            重置
-          </TaroButton>
+          <View className="subtitle">从写下第一行代码到发布上线，{"\n"}发现你的开发风格。</View>
+          <Image className="scene" src="/assets/archetypes/scene.png" mode="aspectFit" />
+          <Button className="btn primary start" onClick={() => dispatch({ type: "start" })}>
+            {answered ? "继续测试" : "开始测试"}　→
+          </Button>
+          {answered ? (
+            <View className="row note resume">
+              已答 {answered} / {total} 题
+              <Button className="btn quiet" onClick={restart}>
+                重新开始
+              </Button>
+            </View>
+          ) : (
+            <View className="note facts">
+              {total} 道题　·　约 3 分钟　·　{PERSONALITY_CODES.length} 种人格
+            </View>
+          )}
         </View>
-
-        <View className="progress-bar">
-          <View className="progress-bar__fill" style={{ width: `${progress.ratio * 100}%` }} />
-        </View>
-
-        <View className="card__meta">
-          <Text className="card__counter">
-            Q{state.currentIndex + 1} / {state.questionOrder.length}
-          </Text>
-          <Text className="card__answered">
-            {progress.answered} / {progress.total} 题
-          </Text>
-        </View>
-
-        <View className="question-panel">
-          <Text className="question-panel__prompt">{currentQuestion.prompt}</Text>
-          <View className="question-panel__dots">
-            {currentQuestion.input === "choice" ? (
-              <ChoiceInput
-                choices={(currentQuestion as ChoiceQuestion).choices}
-                value={currentValue}
-                onSelect={(nextValue) =>
-                  dispatch({
-                    type: "answer",
-                    questionId: currentQuestion.id,
-                    value: nextValue,
-                  })
-                }
-              />
+      ) : (
+        <View className="quiz">
+          <View className="row note">
+            <View>
+              <Text className="code">{String(state.currentIndex + 1).padStart(2, "0")}</Text> /{" "}
+              {total}
+            </View>
+            <Text>{current.input === "choice" ? "场景选择" : "行为倾向"}</Text>
+          </View>
+          <View className="track">
+            <View
+              className="fill"
+              style={{
+                width: `${((state.currentIndex + Number(value !== undefined)) / total) * 100}%`,
+              }}
+            />
+          </View>
+          <View className="question">
+            <View className="note">
+              {current.input === "choice" ? "选择最接近你做法的一项" : "这符合你平时的习惯吗？"}
+            </View>
+            <View className="prompt">{current.prompt}</View>
+            {current.input === "choice" ? (
+              <View className="options">
+                {current.choices.map((item, i) => (
+                  <Button
+                    className={`btn option ${value === item.value ? "selected" : ""}`}
+                    key={item.value}
+                    onClick={() => choose(item.value)}
+                  >
+                    <Text className="letter">{"ABCD"[i]}</Text>
+                    {item.label}
+                  </Button>
+                ))}
+              </View>
             ) : (
-              <LikertDots
-                value={currentValue}
-                onSelect={(nextValue) =>
-                  dispatch({
-                    type: "answer",
-                    questionId: currentQuestion.id,
-                    value: nextValue,
-                  })
-                }
-              />
+              <View className="scale">
+                <View className="row">
+                  {likertLabels.map((item) => (
+                    <Button
+                      aria-label={item.label}
+                      className="btn quiet target"
+                      key={item.value}
+                      onClick={() => choose(item.value)}
+                    >
+                      <View
+                        className={`dot size-${Math.abs(item.value)} ${item.value < 0 ? "left" : item.value > 0 ? "right" : "middle"} ${value === item.value ? "active" : ""}`}
+                      />
+                    </Button>
+                  ))}
+                </View>
+                <View className="row note">
+                  <Text>{likertLabels[0].label}</Text>
+                  <Text>{likertLabels[3].label}</Text>
+                  <Text>{likertLabels[6].label}</Text>
+                </View>
+              </View>
+            )}
+          </View>
+          <View className="row controls">
+            <Button
+              className="btn"
+              disabled={!state.currentIndex}
+              onClick={() => dispatch({ type: "prev" })}
+            >
+              ← 上一题
+            </Button>
+            <Button className="btn quiet" onClick={restart}>
+              重新开始
+            </Button>
+            {last ? (
+              <Button className="btn primary" disabled={answered < total} onClick={finish}>
+                查看结果 →
+              </Button>
+            ) : (
+              <Button
+                className="btn"
+                disabled={value === undefined}
+                onClick={() => dispatch({ type: "next" })}
+              >
+                下一题 →
+              </Button>
             )}
           </View>
         </View>
-
-        <View className="card__nav">
-          <TaroButton
-            className="btn-nav"
-            onClick={() => dispatch({ type: "prev" })}
-            disabled={state.currentIndex === 0}
-          >
-            上一题
-          </TaroButton>
-          <TaroButton
-            className="btn-nav"
-            onClick={() => {
-              if (currentValue === undefined) return;
-              dispatch({ type: "next" });
-            }}
-            disabled={
-              currentValue === undefined || state.currentIndex >= state.questionOrder.length - 1
-            }
-          >
-            下一题
-          </TaroButton>
-        </View>
-      </View>
+      )}
+      <View className="note foot">仅供娱乐 · 结果不代表技术水平</View>
     </View>
   );
 }
