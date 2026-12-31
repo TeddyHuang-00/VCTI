@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
     "lint": "biome check .",
     "format": "biome format --write .",
     "validate": "bun run check && bun run lint"
@@ -23,7 +23,7 @@
     "satori": "0.67.2"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.12",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@biomejs/biome": "2.6.12",
     "@playform/compress": "0.2.6",
     "@tailwindcss/vite": "4.3.5",
