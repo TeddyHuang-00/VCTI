@@ -15,7 +15,10 @@ export function initSatoriEngine(layoutWasm: Uint8Array, resvgWasm: Uint8Array):
     initPromise = (async () => {
       await initSatori(layoutWasm);
       await initWasm(resvgWasm);
-    })();
+    })().catch((error) => {
+      initPromise = null;
+      throw error;
+    });
   }
   return initPromise;
 }
@@ -27,5 +30,14 @@ export async function renderSatoriToPng(
 ): Promise<Uint8Array> {
   const svg = await satori(element, options);
   const resvg = new Resvg(svg, resvgOptions);
-  return resvg.render().asPng();
+  try {
+    const rendered = resvg.render();
+    try {
+      return rendered.asPng();
+    } finally {
+      rendered.free();
+    }
+  } finally {
+    resvg.free();
+  }
 }

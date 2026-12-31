@@ -6,11 +6,13 @@ const ogEntries = [
   {
     slug: "vcti",
     code: "VCTI",
-    label: "Vibe-Coder Type Indicator",
+    label: "你是哪种编程人格？",
+    imageName: "scene.svg",
   },
   ...Object.values(personalityProfiles).map((profile) => ({
     slug: profile.code.toLowerCase(),
-    code: profile.code === "LEGEND" ? "LGND" : profile.code,
+    code: profile.code,
+    imageName: profile.imageName,
     label: profile.chineseName,
   })),
 ];
@@ -24,7 +26,7 @@ export function getStaticPaths() {
 
 export const GET: APIRoute = async ({ props }) => {
   const entry = props as (typeof ogEntries)[number];
-  const png = await renderOgPng(entry.code, entry.label);
+  const png = await renderOgPng(entry.code, entry.label, entry.imageName);
   const body = new Uint8Array(png.byteLength);
   body.set(png);
 

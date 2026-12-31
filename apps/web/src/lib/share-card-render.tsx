@@ -5,42 +5,31 @@ import layoutWasmUrl from "satori/layout.wasm?url";
 import ShareCardTemplate from "@/lib/ShareCardTemplate";
 import { initSatoriEngine, renderSatoriToPng } from "@/lib/satori-core";
 
-const SHARE_CARD_WIDTH = 960;
-const SHARE_CARD_HEIGHT = 760;
+const SHARE_CARD_WIDTH = 720;
+const SHARE_CARD_HEIGHT = 1000;
 const SHARE_EXPORT_SCALE = 1.5;
 
-let engineInitPromise: Promise<void> | null = null;
-let fontDataPromise: Promise<{ sans: ArrayBuffer; serif: ArrayBuffer }> | null = null;
+let engine: Promise<void> | undefined;
+let font: Promise<ArrayBuffer> | undefined;
 
-function ensureEnginesReady() {
-  if (!engineInitPromise) {
-    engineInitPromise = (async () => {
-      const [layoutWasm, resvgWasm] = await Promise.all([
-        fetch(layoutWasmUrl).then((r) => r.arrayBuffer()),
-        fetch(resvgWasmUrl).then((r) => r.arrayBuffer()),
-      ]);
-      await initSatoriEngine(new Uint8Array(layoutWasm), new Uint8Array(resvgWasm));
-    })();
-  }
-  return engineInitPromise;
+async function fetchBuffer(path: string) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`Failed to load ${path}`);
+  return response.arrayBuffer();
 }
 
-function loadFonts(basePath: string) {
-  if (!fontDataPromise) {
-    fontDataPromise = (async () => {
-      const [sans, serif] = await Promise.all([
-        fetch(`${basePath}fonts/LXGWNeoXiHei-Regular.ttf`).then((r) => r.arrayBuffer()),
-        fetch(`${basePath}fonts/LXGWWenKai-Regular.ttf`).then((r) => r.arrayBuffer()),
-      ]);
-      return { sans, serif };
-    })();
-  }
-  return fontDataPromise;
-}
-
-export function preloadShareCardAssets(basePath: string): void {
-  ensureEnginesReady();
-  loadFonts(basePath);
+function loadAssets(basePath: string) {
+  engine ??= Promise.all([fetchBuffer(layoutWasmUrl), fetchBuffer(resvgWasmUrl)])
+    .then(([layout, resvg]) => initSatoriEngine(new Uint8Array(layout), new Uint8Array(resvg)))
+    .catch((error) => {
+      engine = undefined;
+      throw error;
+    });
+  font ??= fetchBuffer(`${basePath}fonts/LXGWNeoXiHei-Regular.ttf`).catch((error) => {
+    font = undefined;
+    throw error;
+  });
+  return Promise.all([font, engine]);
 }
 
 export async function renderShareCardToPng({
@@ -54,8 +43,7 @@ export async function renderShareCardToPng({
   archetypeDataUrl: string;
   questionnaireQrDataUrl: string;
 }) {
-  await ensureEnginesReady();
-  const fonts = await loadFonts(basePath);
+  const [data] = await loadAssets(basePath);
 
   return renderSatoriToPng(
     <ShareCardTemplate
@@ -66,10 +54,7 @@ export async function renderShareCardToPng({
     {
       width: SHARE_CARD_WIDTH,
       height: SHARE_CARD_HEIGHT,
-      fonts: [
-        { name: "LXGW Neo XiHei", data: fonts.sans, weight: 400, style: "normal" as const },
-        { name: "LXGW WenKai", data: fonts.serif, weight: 400, style: "normal" as const },
-      ],
+      fonts: [{ name: "LXGW Neo XiHei", data, weight: 400, style: "normal" as const }],
     },
     { fitTo: { mode: "zoom", value: SHARE_EXPORT_SCALE } }
   );

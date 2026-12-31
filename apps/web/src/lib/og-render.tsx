@@ -41,12 +41,14 @@ async function loadFonts() {
   return fontDataPromise;
 }
 
-export async function renderOgPng(code: string, label: string) {
+export async function renderOgPng(code: string, label: string, imageName: string) {
   await ensureEnginesReady();
   const fonts = await loadFonts();
+  const svg = await readFile(join(process.cwd(), "public/archetypes", imageName));
+  const artwork = `data:image/svg+xml;base64,${svg.toString("base64")}`;
 
   return renderSatoriToPng(
-    <OgImageTemplate code={code} label={label} />,
+    <OgImageTemplate artwork={artwork} code={code} label={label} />,
     {
       width: 1200,
       height: 630,
