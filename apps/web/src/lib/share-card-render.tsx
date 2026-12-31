@@ -1,7 +1,7 @@
 /** @jsxImportSource react */
 import resvgWasmUrl from "@resvg/resvg-wasm/index_bg.wasm?url";
 import type { AssessmentResult } from "@vcti/shared/domain/vcti/types";
-import yogaWasmUrl from "satori/yoga.wasm?url";
+import layoutWasmUrl from "satori/layout.wasm?url";
 import ShareCardTemplate from "@/lib/ShareCardTemplate";
 import { initSatoriEngine, renderSatoriToPng } from "@/lib/satori-core";
 
@@ -15,11 +15,11 @@ let fontDataPromise: Promise<{ sans: ArrayBuffer; serif: ArrayBuffer }> | null =
 function ensureEnginesReady() {
   if (!engineInitPromise) {
     engineInitPromise = (async () => {
-      const [yogaWasm, resvgWasm] = await Promise.all([
-        fetch(yogaWasmUrl).then((r) => r.arrayBuffer()),
+      const [layoutWasm, resvgWasm] = await Promise.all([
+        fetch(layoutWasmUrl).then((r) => r.arrayBuffer()),
         fetch(resvgWasmUrl).then((r) => r.arrayBuffer()),
       ]);
-      await initSatoriEngine(new Uint8Array(yogaWasm), new Uint8Array(resvgWasm));
+      await initSatoriEngine(new Uint8Array(layoutWasm), new Uint8Array(resvgWasm));
     })();
   }
   return engineInitPromise;

@@ -7,7 +7,7 @@ import OgImageTemplate from "@/lib/OgImageTemplate";
 import { initSatoriEngine, renderSatoriToPng } from "@/lib/satori-core";
 
 const require = createRequire(import.meta.url);
-const yogaWasmPath = require.resolve("satori/yoga.wasm");
+const layoutWasmPath = require.resolve("satori/layout.wasm");
 const resvgWasmPath = require.resolve("@resvg/resvg-wasm/index_bg.wasm");
 const sansFontPath = join(process.cwd(), "public/fonts/LXGWNeoXiHei-Regular.ttf");
 const serifFontPath = join(process.cwd(), "public/fonts/LXGWWenKai-Regular.ttf");
@@ -18,11 +18,11 @@ let fontDataPromise: Promise<{ sans: ArrayBuffer; serif: ArrayBuffer }> | null =
 async function ensureEnginesReady() {
   if (!engineInitPromise) {
     engineInitPromise = (async () => {
-      const [yogaWasm, resvgWasm] = await Promise.all([
-        readFile(yogaWasmPath),
+      const [layoutWasm, resvgWasm] = await Promise.all([
+        readFile(layoutWasmPath),
         readFile(resvgWasmPath),
       ]);
-      await initSatoriEngine(yogaWasm, resvgWasm);
+      await initSatoriEngine(layoutWasm, resvgWasm);
     })();
   }
   await engineInitPromise;
