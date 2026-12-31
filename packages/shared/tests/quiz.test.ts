@@ -141,3 +141,18 @@ test("a seeded session rejects stale events and skips, supports edits and a clea
     createInitialQuestionnaireState(0.3)
   );
 });
+
+test("only restore a valid, complete question order with no skipped answers", () => {
+  const state = createInitialQuestionnaireState(0.7);
+  const next = questionnaireReducer(state, {
+    type: "answer",
+    questionId: state.questionOrder[0],
+    value: 0,
+  });
+  const restore = (saved: unknown) => questionnaireReducer(state, { type: "restore", saved });
+  expect(restore(next)).toEqual({ ...next, started: false });
+  expect(restore({ ...next, answers: {} })).toBe(state);
+  expect(restore({ ...next, questionOrder: Array(20).fill("MA1") })).toBe(state);
+  expect(restore({ ...next, currentIndex: -1 })).toBe(state);
+  expect(restore({ ...next, answers: { [state.questionOrder[0]]: 33 } })).toBe(state);
+});

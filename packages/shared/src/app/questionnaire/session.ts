@@ -11,6 +11,7 @@ export interface QuestionnaireState {
 
 export type QuestionnaireAction =
   | { type: "start" }
+  | { type: "restore"; saved: unknown }
   | { type: "answer"; questionId: string; value: number }
   | { type: "prev" }
   | { type: "next" }
@@ -52,12 +53,14 @@ export function questionnaireReducer(
   action: QuestionnaireAction
 ): QuestionnaireState {
   switch (action.type) {
+    case "restore":
+      return restoreSession(action.saved) ?? state;
     case "start":
       return { ...state, started: true };
     case "answer": {
       const current = getCurrentQuestion(state);
       if (
-        state.completed ||
+        (state.completed && state.answers[current.id] === action.value) ||
         current.id !== action.questionId ||
         !isValidAnswer(current, action.value)
       )
@@ -131,4 +134,30 @@ export function canCompleteQuestionnaire(state: QuestionnaireState) {
 
 export function getAssessmentFromState(state: QuestionnaireState): AssessmentResult {
   return calculateAssessment(state.answers);
+}
+
+// Stored progress can come from an older app version or a partially written entry.
+export function restoreSession(value: unknown): QuestionnaireState | null {
+  if (!value || typeof value !== "object") return null;
+  const { questionOrder, answers, currentIndex } = value as QuestionnaireState;
+  if (
+    !Array.isArray(questionOrder) ||
+    new Set(questionOrder).size !== questionnaireQuestions.length ||
+    questionOrder.length !== questionnaireQuestions.length ||
+    !answers ||
+    typeof answers !== "object" ||
+    !Number.isInteger(currentIndex) ||
+    currentIndex < 0 ||
+    currentIndex >= questionOrder.length
+  )
+    return null;
+  const clean: AnswerMap = {};
+  for (const [index, id] of questionOrder.entries()) {
+    const question = questionnaireQuestions.find((q) => q.id === id);
+    if (!question) return null;
+    if (answers[id] === undefined && index >= currentIndex) continue;
+    if (!isValidAnswer(question, answers[id])) return null;
+    clean[id] = answers[id];
+  }
+  return { questionOrder, answers: clean, currentIndex, started: false, completed: false };
 }
