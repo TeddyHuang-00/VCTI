@@ -1,28 +1,61 @@
-# VCTI: Vibe-Coder Type Indicator
+# VCTI · Vibe-Coder Type Indicator
 
-纯娱乐，不保证任何准确性。
+[测测你的编程人格](https://teddyhuang-00.github.io/VCTI/)
 
-[测测你是什么类型](https://teddyhuang-00.github.io/VCTI/)
+20 道题，约 3 分钟。从接手需求到发布上线，看看自己平时怎样做决定。结果包含 16 种常规人格和 6 种隐藏人格。仅供娱乐，结果不代表技术水平。
 
-## 分类维度（四维）
+## 四个维度
 
-VCTI 由 4 个维度组成，每个维度都有两端倾向：
+| 维度     | 左侧         | 右侧         |
+| -------- | ------------ | ------------ |
+| 实现方式 | M · 亲手编写 | A · AI 协作  |
+| 理解路径 | D · 原理推演 | V · 直觉探索 |
+| 验证节奏 | R · 充分验证 | J · 快速试用 |
+| 交付重心 | C · 代码维护 | P · 产品体验 |
 
-- MA（掌控倾向）：Manual（手工掌控） vs AI Reliance（AI 依赖）
-- DV（认知深度）：Deep Logic（深层逻辑） vs Vibe Logic（氛围感知）
-- RJ（验证态度）：Rigorous Audit（严谨审计） vs Just Vibe It（随缘运行）
-- CP（驱动目标）：Code Driven（代码导向） vs Product Driven（产品导向）
+每个维度包含四道七级陈述题和一道场景题。陈述题正反向各两道，换算到同一方向后与场景题等权相加。总分范围为 −15 到 15，正负号决定字母。平分时以场景题决定字母。图中的百分比为总分绝对值除以 15，表示离中线的距离。
 
-最终会组合成一个 4 字母类型（例如 `MDRC`、`AVJP`），用于描述你的开发风格倾向。
+题目分四组随机排列，每组以一道场景题收尾。网页可用数字键选择，用左右方向键回看。最后一题选定后仍可修改。进度保存在网页当前标签页或小程序本机，完成或重新开始时清除。分享链接只携带人格和四维汇总数据，兼容旧版得分链接。
 
-> 提示：还有一些彩蛋人格类型，等你来发现！
+## 本地开发
 
-## 代码许可
+准备 Bun、[just](https://just.systems/) 和 curl，在仓库根目录运行命令。首次构建网页会下载霞鹜字体到 `.cache/fonts`。浏览器测试还需要 Node.js。
 
-本项目使用 MIT License，详见 [LICENSE](./LICENSE)。
+| 命令                 | 用途                                                         |
+| -------------------- | ------------------------------------------------------------ |
+| `just dev-web`       | 启动 Astro 开发服务器                                        |
+| `just dev-miniapp`   | 在浏览器中预览 Taro 小程序                                   |
+| `just check`         | 运行两端类型检查、共享测试和 Biome 检查                      |
+| `just test`          | 单独运行题库、计分、进度与链接测试                           |
+| `just build-web`     | 构建静态网站到 `apps/web/dist`                               |
+| `just build-miniapp` | 构建微信小程序到 `apps/miniapp/dist`，可用微信开发者工具打开 |
+| `just build-h5`      | 构建浏览器版小程序到 `apps/miniapp/dist-h5`                  |
 
-## 致谢
+网页使用 React 19。Taro 4.3.3 的渲染器依赖 React 18，因此两个工作区分别指定版本。升级时请在浏览器中验证两端能正常进入问卷并生成结果图。
 
-- 框架与技术栈：Astro、React、Tailwind CSS、TypeScript
-- 字体：LXGW Neo XiHei、LXGW WenKai
-- 设计：视觉呈现参考 elevenlabs，图片素材生成自 Nano Banana
+```sh
+bun install --frozen-lockfile
+bun run playwright-core install --only-shell chromium
+just build-web build-h5
+node scripts/smoke.mjs web
+node scripts/smoke.mjs miniapp
+```
+
+部署到子目录时，构建前设置 `PUBLIC_SITE_URL` 和 `PUBLIC_BASE_PATH`。网站地址会写入分享图二维码。浏览器测试需要与构建使用相同的路径。
+
+```sh
+export PUBLIC_SITE_URL=https://teddyhuang-00.github.io
+export PUBLIC_BASE_PATH=/VCTI/
+just build-web
+node scripts/smoke.mjs web
+```
+
+## 更新题目与插图
+
+- [共享题库](packages/shared/src/domain/vcti/questions.ts)、[计分与链接](packages/shared/src/domain/vcti/scoring.ts) 和 [人格资料](packages/shared/src/domain/vcti/data.ts) 由网页和小程序共用。
+- [角色原图](assets/archetypes) 为独立 SVG。修改时保持 256 × 256 画布。[首页风景](assets/landscape.svg) 与五个角色在构建时合成。
+- `just assets` 同步网页 SVG 并生成微信 Canvas 所需的 PNG。启动和构建命令会自动执行这一步，生成目录无需提交。
+
+## 许可与致谢
+
+项目使用 [MIT 许可证](LICENSE)。字体使用霞鹜新晰黑与霞鹜文楷。SVG 角色根据原项目的 Nano Banana 插图重新绘制，原版界面参考 ElevenLabs。
