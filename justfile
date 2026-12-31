@@ -69,7 +69,7 @@ format-web: install
 
 [group("web")]
 check-web: install font assets format-web
-    {{ WEB_BUN }} astro check
+    {{ WEB_BUN }} check
     {{ WEB_BUN }} biome check
 
 [group("web")]
@@ -108,6 +108,7 @@ format-miniapp: install
 
 [group("miniapp")]
 check-miniapp: install assets
+    {{ MINIAPP_BUN }} tsc --noEmit
     {{ MINIAPP_BUN }} biome check
 
 [group("miniapp")]
