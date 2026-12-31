@@ -35,7 +35,7 @@
   <path fill="#c0dfd2" d="M320 65L341 86 355 113 333 99 319 107 310 94 284 105Z"/>
   <path fill="#fcfcf7" d="M321 65L352 96 332 90 320 100 312 88 285 104Z"/>
   <g fill="none" stroke="#629789" stroke-width="3" stroke-linecap="round">
-    <path d="M219 65L229 71 239 61M244 42L250 46 257 39M854 91L862 96 872 89"/>
+    <path d="M219 65L229 71 239 61M244 42L250 46 257 39M844 73L852 78 862 71"/>
   </g>
   <g fill="none" stroke="#659e93" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.5">
     <path transform="translate(396 69) rotate(-12)" d="M-10-9L-20 0-10 9M5-16L-5 16M10-9L20 0 10 9"/>
@@ -61,7 +61,7 @@
   <use href="#stone" transform="translate(597 299) scale(.27)"/>
   <path fill="#609877" d="M135 258L123 244 137 249 142 237 143 251 157 242 149 258M757 271L748 258 763 264 771 248 769 265 781 259 771 271M392 289L387 277 395 284 405 275 401 288"/>
   <g fill="#e8a745">
-    <path d="M292 135L296 147 306 149 296 153 292 164 288 153 278 149 288 146Z"/>
-    <path d="M880 150L883 157 891 160 883 162 880 171 877 162 870 160 877 157Z"/>
+    <path transform="translate(-14 -15)" d="M279 116L282 125 290 128 282 130 279 140 276 130 268 128 276 125Z"/>
+    <path transform="translate(-5 -31)" d="M912 121L915 128 923 131 915 133 912 142 909 133 902 131 909 128Z"/>
   </g>
 </svg>

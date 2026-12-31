@@ -20,10 +20,10 @@ for (const { imageName } of Object.values(personalityProfiles)) {
 // Compose one responsive scene. Namespace paint servers because all five
 // portraits share the same SVG document here, unlike the standalone files.
 const cast = [
-  ["MDJP", 120, 90, 169],
-  ["AVJC", 774, 92, 168],
-  ["ADRC", 615, 85, 194],
-  ["MDRC", 242, 83, 200],
+  ["MDJP", 116, 90, 169],
+  ["AVJC", 784, 93, 165],
+  ["ADRC", 621, 88, 190],
+  ["MDRC", 239, 90, 194],
   ["ADJP", 396, 25, 268],
 ] as const;
 const valley = await readFile(resolve(root, "assets/landscape.svg"), "utf8");

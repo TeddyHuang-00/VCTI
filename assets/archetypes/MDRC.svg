@@ -23,7 +23,7 @@
     </linearGradient>
   </defs>
   <ellipse fill="#142c45" cx="103" cy="231" rx="75" ry="6" opacity=".09"/>
-  <g transform="translate(12 3) scale(.955)">
+  <g transform="translate(14 15) scale(.91)">
     <g transform="rotate(7 208 178)">
       <path fill="#bf8043" d="M182 118H238Q250 122 245 135H230L225 220Q222 231 210 231H162Q152 220 161 212H169L173 130Q174 119 182 118Z"/>
       <path fill="url(#paper)" d="M182 118H238Q231 122 231 136L225 220 214 213H167L173 130Q174 119 182 118Z"/>
@@ -117,10 +117,10 @@
       </g>
     </g>
   </g>
-  <g transform="translate(214 77) scale(0.85)">
+  <g transform="translate(198 43) scale(0.85)">
     <path fill="#ffb32c" d="M0 -12Q2 -2 10 0Q2 2 0 12Q-2 2 -10 0Q-2 -2 0 -12Z"/>
   </g>
-  <g transform="translate(225 94) scale(0.45)">
+  <g transform="translate(213 58) scale(0.47)">
     <path fill="#cf8a3b" d="M0 -12Q2 -2 10 0Q2 2 0 12Q-2 2 -10 0Q-2 -2 0 -12Z"/>
   </g>
 </svg>
