@@ -1,0 +1,230 @@
+.report {
+  width: min(91%, 1010px);
+  margin: 0 auto;
+  padding: 32px 0 52px;
+  text-align: center;
+}
+.report-body,
+.profile-page,
+.empty {
+  margin: 28px auto 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.report-body {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  align-items: center;
+}
+.portrait {
+  padding: 36px clamp(20px, 3vw, 42px);
+  text-align: center;
+}
+.portrait img {
+  margin: 0 auto 15px;
+}
+.portrait strong {
+  color: var(--brand);
+  font:
+    700 21px / 1.4 Arial,
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+.portrait h1,
+.empty h1 {
+  font-size: clamp(25px, 2.5vw, 34px);
+  margin: 6px 0 16px;
+  text-wrap: balance;
+}
+.portrait p,
+.empty p,
+.breakdown p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--text);
+}
+.portrait blockquote {
+  font: 600 17px / 1.7 var(--serif);
+  color: var(--deep);
+  margin-top: 20px;
+  text-wrap: balance;
+}
+.breakdown {
+  text-align: left;
+  padding: 6px 9%;
+  margin: 42px 0;
+  border-left: 1px solid var(--line);
+}
+.breakdown h2 {
+  font-size: 21px;
+  font-weight: 650;
+  margin-bottom: 5px;
+}
+.breakdown p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.breakdown summary {
+  list-style: none;
+  display: block;
+  padding-top: 24px;
+}
+.breakdown summary::-webkit-details-marker {
+  display: none;
+}
+.breakdown summary:hover,
+.base-type a {
+  color: var(--brand);
+}
+.breakdown :where(details) p {
+  margin-top: 12px;
+}
+.breakdown .base-type {
+  margin-top: 24px;
+}
+.metric,
+.ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.metric b {
+  flex: 1;
+  font-weight: 600;
+}
+.metric span {
+  color: var(--text);
+  font-size: 14px;
+}
+.metric svg {
+  color: var(--muted);
+  width: 16px;
+}
+details[open] .metric svg {
+  transform: rotate(180deg);
+}
+.ends {
+  font-size: 13px;
+  color: var(--muted);
+}
+.rail {
+  position: relative;
+  display: block;
+  height: 9px;
+  background: #edf1ee;
+  margin: 12px 0 8px;
+  border-radius: 7px;
+}
+.rail > span {
+  position: absolute;
+  height: 100%;
+  border-radius: 7px;
+}
+.rail::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: -3px;
+  height: 15px;
+  width: 2px;
+  background: var(--ink);
+}
+.report .actions {
+  justify-content: center;
+}
+.report .link {
+  padding: 0 12px;
+}
+.report [role="status"] {
+  font-size: 14px;
+  color: var(--deep);
+  margin-top: 12px;
+}
+.report input {
+  width: min(90%, 450px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 14px;
+  background: var(--card);
+  margin-top: 10px;
+}
+.profile-page,
+.empty {
+  max-width: 560px;
+  padding: 6px 10px 34px;
+}
+.empty {
+  padding: 40px 24px;
+}
+.empty p {
+  margin-bottom: 24px;
+}
+.profile-page :where(.portrait) img {
+  width: 240px;
+}
+.invite {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 36px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.invite img {
+  padding: 3px;
+  border-radius: 6px;
+  background: white;
+}
+@media (max-width: 780px) {
+  .report-body {
+    display: block;
+    max-width: 560px;
+  }
+  .breakdown {
+    padding: 24px 0 0;
+    margin: 0 24px 32px;
+    border: none;
+    border-top: 1px solid var(--line);
+  }
+  .portrait {
+    padding: 24px;
+  }
+  .portrait img {
+    width: 165px;
+  }
+  .report {
+    padding-top: 22px;
+  }
+  .report .actions {
+    gap: 10px;
+  }
+  .report .actions > * {
+    font-size: 14px;
+    padding: 0 16px;
+  }
+  .report .actions .link {
+    padding: 0 3px;
+  }
+  .invite {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .report .actions > * {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+  .metric {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .ends,
+  .metric span {
+    font-size: 12px;
+  }
+}

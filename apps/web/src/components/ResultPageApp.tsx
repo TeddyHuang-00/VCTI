@@ -1,21 +1,21 @@
-import { readAssessment } from "@vcti/shared/domain/vcti";
-import type { ResultCode } from "@vcti/shared/domain/vcti/types";
-import { useEffect, useMemo, useState } from "react";
-import ResultSummary from "@/components/ResultSummary";
-import { preloadShareCardAssets, renderShareCardToPng } from "@/lib/share-card-render";
+import {
+  personalityProfiles,
+  type ResultCode,
+  readAssessment,
+  serializeDimensionScores,
+} from "@vcti/shared/domain/vcti";
+import { useState } from "react";
+import ResultSummary, { Portrait } from "@/components/ResultSummary";
 
-function loadImageAsDataUrl(src: string) {
+async function loadImageAsDataUrl(src: string) {
+  const response = await fetch(src);
+  if (!response.ok) throw new Error(`Failed to load image: ${src}`);
+  const blob = await response.blob();
   return new Promise<string>((resolve, reject) => {
-    fetch(src)
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`Failed to load image: ${src}`);
-        const blob = await response.blob();
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(String(reader.result));
-        reader.onerror = () => reject(new Error(`Failed to read image: ${src}`));
-        reader.readAsDataURL(blob);
-      })
-      .catch(reject);
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
   });
 }
 
@@ -25,81 +25,64 @@ function downloadBlob(blob: Blob, filename: string) {
   link.download = filename;
   link.href = url;
   link.click();
-  window.setTimeout(() => URL.revokeObjectURL(url), 500);
-}
-
-function toPngBlobPart(bytes: Uint8Array): BlobPart {
-  return new Uint8Array(bytes).buffer as ArrayBuffer;
-}
-
-function ActionButtons({
-  basePath,
-  saving,
-  copied,
-  onSaveImage,
-  onCopyLink,
-}: {
-  basePath: string;
-  saving: boolean;
-  copied: boolean;
-  onSaveImage: () => void;
-  onCopyLink: () => void;
-}) {
-  return (
-    <div className="flex flex-wrap gap-3 justify-end items-center">
-      <button
-        type="button"
-        onClick={onSaveImage}
-        className="py-3 px-5 font-medium text-black rounded-full ring-1 bg-stone/80 text-[0.94rem] shadow-warm ring-black/5"
-      >
-        {saving ? "生成中……" : "保存结果图"}
-      </button>
-      <button
-        type="button"
-        onClick={onCopyLink}
-        className="py-3 px-5 font-medium text-white bg-black rounded-full text-[0.94rem]"
-      >
-        {copied ? "链接已复制" : "复制分享链接"}
-      </button>
-      <a
-        href={basePath}
-        className="py-2 px-4 font-medium text-black rounded-full ring-1 bg-stone/80 text-[0.94rem] shadow-warm ring-black/5"
-      >
-        再测一次
-      </a>
-    </div>
-  );
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export default function ResultPageApp({
-  basePath = "/",
+  basePath,
   initialCode,
   questionnaireQrDataUrl,
 }: {
-  basePath?: string;
-  initialCode?: ResultCode;
+  basePath: string;
+  initialCode: ResultCode;
   questionnaireQrDataUrl: string;
 }) {
-  const [copied, setCopied] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+  const [manualLink, setManualLink] = useState("");
+  const params = new URLSearchParams(window.location.search);
+  const result = readAssessment(params, initialCode);
+  const profile = personalityProfiles[initialCode];
 
-  useEffect(() => {
-    preloadShareCardAssets(basePath);
-  }, [basePath]);
-
-  const result = useMemo(() => {
-    if (typeof window === "undefined") return null;
-    const searchParams = new URLSearchParams(window.location.search);
-    return readAssessment(searchParams, initialCode);
-  }, [initialCode]);
+  if (!result) {
+    const incomplete = ["ma", "dv", "rj", "cp", "code", "base"].some((key) => params.has(key));
+    return (
+      <div className="report">
+        {incomplete ? (
+          <section className="empty">
+            <h1>结果链接不完整</h1>
+            <p>请检查是否复制了完整的分享链接，或重新作答。</p>
+            <a href={basePath} className="primary">
+              返回测试
+            </a>
+          </section>
+        ) : (
+          <div className="profile-page">
+            <Portrait profile={profile} basePath={basePath} />
+            <div className="actions">
+              <a className="secondary" href={`${basePath}types/`}>
+                浏览图鉴
+              </a>
+              <a className="primary" href={basePath}>
+                我也测一测
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   async function handleSaveImage() {
-    if (!result) return;
+    if (!result || saving) return;
     setSaving(true);
+    setMessage("");
+    setManualLink("");
     try {
-      const archetypeDataUrl = await loadImageAsDataUrl(
-        `${basePath}archetypes/${result.profile.imageName}`
-      );
+      const [{ renderShareCardToPng }, archetypeDataUrl] = await Promise.all([
+        import("@/lib/share-card-render"),
+        loadImageAsDataUrl(`${basePath}archetypes/${profile.imageName}`),
+      ]);
       const png = await renderShareCardToPng({
         result,
         basePath,
@@ -107,68 +90,59 @@ export default function ResultPageApp({
         questionnaireQrDataUrl,
       });
       downloadBlob(
-        new Blob([toPngBlobPart(png)], { type: "image/png" }),
-        `${result.profile.code.toLowerCase()}-vcti-share-card.png`
+        new Blob([new Uint8Array(png).buffer], { type: "image/png" }),
+        `${profile.code.toLowerCase()}-vcti-share-card.png`
       );
+      setMessage("结果图已生成，请查看浏览器下载记录。");
+    } catch {
+      setMessage("图片生成失败，请重试或复制分享链接。");
     } finally {
       setSaving(false);
     }
   }
 
   async function handleCopyLink() {
-    await navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  }
-
-  if (!result) {
-    return (
-      <div className="px-4 pt-10 pb-16 mx-auto max-w-4xl sm:px-6 lg:px-8">
-        <div className="p-8 text-center bg-white rounded-3xl shadow-card">
-          <h1 className="font-light text-black font-display text-[3rem] tracking-[-0.8px]">
-            链接已失效
-          </h1>
-          <p className="mt-4 leading-7 text-[1rem] tracking-[0.16px] text-graphite">
-            这个结果链接不完整，请重新完成测评以生成你的专属结果。
-          </p>
-          <a
-            href={basePath}
-            className="inline-flex py-3 px-5 mt-6 font-medium text-white bg-black rounded-full text-[0.94rem]"
-          >
-            返回首页
-          </a>
-        </div>
-      </div>
-    );
+    if (!result) return;
+    const url = new URL(window.location.pathname, window.location.origin);
+    url.search = serializeDimensionScores(result);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      setManualLink("");
+      setMessage("分享链接已复制。");
+    } catch {
+      setMessage("浏览器无法自动复制，请选中下方链接手动复制。");
+      setManualLink(url.href);
+    }
   }
 
   return (
-    <div className="px-4 pt-8 pb-12 mx-auto max-w-6xl sm:px-6 lg:px-8 lg:pt-10 lg:pb-20">
-      <div className="flex gap-4 justify-between items-center mb-8">
-        <div>
-          <div className="text-[12px] tracking-[0.14px] text-warmgray">你的编码人格</div>
-          <p className="mt-2 leading-7 text-[1rem] tracking-[0.16px] text-graphite">
-            保存图片或复制链接，把你的 VCTI 人格发给同僚。
-          </p>
-        </div>
-        <ActionButtons
-          basePath={basePath}
-          saving={saving}
-          copied={copied}
-          onSaveImage={handleSaveImage}
-          onCopyLink={handleCopyLink}
-        />
-      </div>
+    <section className="report">
+      <div className="eyebrow">{profile.isEasterEgg ? "隐藏人格" : "你的编程人格"}</div>
       <ResultSummary result={result} basePath={basePath} />
-      <div className="flex flex-wrap gap-3 justify-end mt-6">
-        <ActionButtons
-          basePath={basePath}
-          saving={saving}
-          copied={copied}
-          onSaveImage={handleSaveImage}
-          onCopyLink={handleCopyLink}
-        />
+      <div className="actions">
+        <button className="primary" type="button" disabled={saving} onClick={handleSaveImage}>
+          {saving ? "生成中…" : "保存结果图"}
+        </button>
+        <button className="secondary" type="button" onClick={handleCopyLink}>
+          复制分享链接
+        </button>
+        <a className="link" href={basePath}>
+          再测一次
+        </a>
       </div>
-    </div>
+      <p role="status">{message}</p>
+      {manualLink && (
+        <input
+          readOnly
+          aria-label="分享链接"
+          value={manualLink}
+          onFocus={(e) => e.currentTarget.select()}
+        />
+      )}
+      <div className="invite">
+        <img width="84" height="84" src={questionnaireQrDataUrl} alt="测试首页二维码" />
+        扫码邀请朋友参与测试
+      </div>
+    </section>
   );
 }

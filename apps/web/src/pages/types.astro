@@ -1,0 +1,32 @@
+---
+import { EASTER_EGG_CODES, PERSONALITY_CODES, personalityProfiles } from "@vcti/shared/domain/vcti";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+
+<BaseLayout title="人格图鉴 · VCTI">
+  <section class="catalog">
+    <div class="eyebrow">Type gallery</div>
+    <h1>人格图鉴</h1>
+    <p>四个维度，十六种组合。选择角色，看看他们怎样写代码。</p>
+    { [PERSONALITY_CODES, EASTER_EGG_CODES].map((codes, index) => (
+      <section class="collection">
+        <h2>{index === 0 ? "常规人格" : "隐藏人格"} <small>{codes.length}</small></h2>
+        <div class="portraits">
+          {codes.map(code => {
+            const profile = personalityProfiles[code];
+            return (
+              <a href={`${base}result/${code.toLowerCase()}/`}>
+                <img src={`${base}archetypes/${profile.imageName}`} width="150" height="150" alt="" loading="lazy"/>
+                <strong>{code}</strong>
+                {profile.chineseName}
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+    <a class="primary" href={base}>返回测试</a>
+  </section>
+</BaseLayout>

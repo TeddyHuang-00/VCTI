@@ -3,8 +3,9 @@ import { personalityProfiles } from "@vcti/shared/domain/vcti";
 import QRCode from "qrcode";
 import ResultPageApp from "@/components/ResultPageApp";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/report.css";
 
-const basePath = import.meta.env.BASE_URL;
+const basePath = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const site = Astro.site ?? new URL("https://example.github.io");
 const questionnaireUrl = new URL(basePath, site).toString();
 
@@ -34,34 +35,12 @@ const questionnaireQrDataUrl = await getSharedQrDataUrl();
 <BaseLayout
   title={`VCTI | ${profile.code} - ${profile.chineseName}`}
   description={profile.summary}
-  ogImagePath={`/og/${profile.code.toLowerCase()}.png`}
+  ogImagePath={`og/${profile.code.toLowerCase()}.png`}
 >
-  <main>
-    <section class="overflow-hidden relative hero-grid">
-      <ResultPageApp
-        client:only="react"
-        basePath={basePath}
-        initialCode={profile.code}
-        questionnaireQrDataUrl={questionnaireQrDataUrl}
-      />
-      <div class="px-4 pb-16 mx-auto mt-2 max-w-6xl sm:px-6 lg:px-8">
-        <section class="p-6 bg-white rounded-[24px] shadow-card">
-          <div class="grid gap-6 lg:items-center lg:grid-cols-[0.8fr_0.2fr]">
-            <div>
-              <div class="text-[12px] tracking-[0.14px] text-warmgray">邀请朋友</div>
-              <h2 class="mt-2 font-light text-black font-display text-[2rem] leading-[1.15]">
-                看看你身边的人是什么人格
-              </h2>
-              <p class="mt-3 max-w-2xl leading-7 text-[1rem] tracking-[0.16px] text-graphite">
-                扫码进入测评，看看谁的编码灵魂跟你最合拍（或最相克）。
-              </p>
-            </div>
-            <div class="overflow-hidden p-4 mx-auto w-[220px] shrink-0 rounded-[20px] bg-mist shadow-inset-border">
-              <img src={questionnaireQrDataUrl} alt="VCTI questionnaire QR code" class="w-full h-auto" />
-            </div>
-          </div>
-        </section>
-      </div>
-    </section>
-  </main>
+  <ResultPageApp
+    client:only="react"
+    basePath={basePath}
+    initialCode={profile.code}
+    questionnaireQrDataUrl={questionnaireQrDataUrl}
+  />
 </BaseLayout>
