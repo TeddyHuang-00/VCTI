@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "@tarojs/cli";
+import type { ReactBabelOptions } from "@vitejs/plugin-react";
 import { compressAssets } from "./plugins/image-compress";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -37,6 +38,19 @@ export default defineConfig({
   compiler: {
     type: "vite",
     vitePlugins: [
+      {
+        name: "taro-legacy-decorators",
+        api: {
+          // Taro 4 requests legacy decorators with Babel 7's option name.
+          reactBabel({ plugins }: ReactBabelOptions) {
+            for (const entry of plugins) {
+              if (Array.isArray(entry) && entry[0] === "@babel/plugin-proposal-decorators") {
+                entry[1] = { version: "legacy" };
+              }
+            }
+          },
+        },
+      },
       {
         name: "resolve-vcti-shared",
         enforce: "pre",
