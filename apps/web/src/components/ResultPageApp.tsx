@@ -1,8 +1,4 @@
-import {
-  calculateAssessmentFromDimensionPosteriors,
-  parseDimensionScoresFromQuery,
-  parseResultCodeFromQuery,
-} from "@vcti/shared/domain/vcti";
+import { readAssessment } from "@vcti/shared/domain/vcti";
 import type { ResultCode } from "@vcti/shared/domain/vcti/types";
 import { useEffect, useMemo, useState } from "react";
 import ResultSummary from "@/components/ResultSummary";
@@ -94,13 +90,7 @@ export default function ResultPageApp({
   const result = useMemo(() => {
     if (typeof window === "undefined") return null;
     const searchParams = new URLSearchParams(window.location.search);
-    const parsed = parseDimensionScoresFromQuery(searchParams);
-    if (!parsed) return null;
-    return calculateAssessmentFromDimensionPosteriors(
-      parsed.posteriors,
-      initialCode ?? parseResultCodeFromQuery(searchParams),
-      parsed.variances
-    );
+    return readAssessment(searchParams, initialCode);
   }, [initialCode]);
 
   async function handleSaveImage() {

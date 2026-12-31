@@ -129,7 +129,7 @@ export default function IndexPage() {
       <View className="hero">
         <View className="hero__badge">VCTI</View>
         <Text className="hero__title">Vibe-Coder{"\n"}Type Indicator</Text>
-        <Text className="hero__desc">23 道题，5 分钟，破译你的编程人格暗码。</Text>
+        <Text className="hero__desc">20 道题，约 3 分钟，破译你的编程人格暗码。</Text>
       </View>
 
       <View className="card">

@@ -14,6 +14,14 @@ on:
   workflow_call:
 
 jobs:
+  test:
+    name: Shared quiz tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun test packages/shared
+
   format:
     name: Code Format
     strategy:

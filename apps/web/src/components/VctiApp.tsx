@@ -144,7 +144,7 @@ export default function VctiApp({ basePath = "/" }: VctiAppProps) {
           Type Indicator
         </h1>
         <p className="max-w-2xl text-[1.05rem] leading-[1.6] tracking-[0.18px] text-graphite">
-          23 道题，5 分钟，破译你的编程人格暗码。
+          20 道题，约 3 分钟，破译你的编程人格暗码。
         </p>
       </section>
 

@@ -1,12 +1,10 @@
 import { Button, Canvas, Image, Text, View } from "@tarojs/components";
 import Taro, { useShareAppMessage } from "@tarojs/taro";
 import {
-  calculateAssessmentFromDimensionPosteriors,
   dimensions,
   getUncertaintyRange,
   MAX_REACHABLE_POSTERIOR,
-  parseDimensionScoresFromQuery,
-  parseResultCodeFromQuery,
+  readAssessment,
 } from "@vcti/shared/domain/vcti";
 import type { DimensionId } from "@vcti/shared/domain/vcti/types";
 import { DIMENSION_COLORS, withAlpha, withSaturation } from "@vcti/shared/lib/colors";
@@ -158,13 +156,7 @@ export default function ResultPage() {
     const params = instance.router?.params ?? {};
     // Taro adds $taroTimestamp to params; filter it out via a URLSearchParams adapter
     const adapter = { get: (key: string) => params[key] ?? null };
-    const parsed = parseDimensionScoresFromQuery(adapter as unknown as URLSearchParams);
-    if (!parsed) return null;
-    return calculateAssessmentFromDimensionPosteriors(
-      parsed.posteriors,
-      parseResultCodeFromQuery(adapter as unknown as URLSearchParams),
-      parsed.variances
-    );
+    return readAssessment(adapter);
   }, []);
 
   useShareAppMessage(() => {

@@ -3,7 +3,6 @@ export const LIKERT_OPTIONS = [-3, -2, -1, 0, 1, 2, 3] as const;
 
 export type DimensionId = (typeof DIMENSIONS)[number];
 export type LikertValue = (typeof LIKERT_OPTIONS)[number];
-export type QuestionCategory = "core" | "scenario" | "signal";
 export type QuestionInput = "likert" | "choice";
 export const PERSONALITY_CODES = [
   "MDRC",
@@ -38,10 +37,8 @@ export interface QuestionChoice {
 export interface BaseQuestion {
   id: string;
   prompt: string;
-  dimension?: DimensionId;
-  category: QuestionCategory;
+  dimension: DimensionId;
   input: QuestionInput;
-  note?: string;
 }
 
 export interface LikertQuestion extends BaseQuestion {

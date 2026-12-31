@@ -1,10 +1,13 @@
 export {
   dimensions,
-  likertLabels,
   personalityProfiles,
-  questionnaireQuestions,
-  questions,
 } from "./data";
+export {
+  isValidAnswer,
+  likertLabels,
+  questions,
+  questions as questionnaireQuestions,
+} from "./questions";
 export type { ParsedDimensionScores } from "./scoring";
 export {
   calculateAssessment,
@@ -15,6 +18,7 @@ export {
   PRIOR_VARIANCE,
   parseDimensionScoresFromQuery,
   parseResultCodeFromQuery,
+  readAssessment,
   serializeDimensionScores,
 } from "./scoring";
 export type {
