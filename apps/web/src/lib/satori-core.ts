@@ -10,10 +10,10 @@ export interface SatoriFont {
 
 let initPromise: Promise<void> | null = null;
 
-export function initSatoriEngine(yogaWasm: Uint8Array, resvgWasm: Uint8Array): Promise<void> {
+export function initSatoriEngine(layoutWasm: Uint8Array, resvgWasm: Uint8Array): Promise<void> {
   if (!initPromise) {
     initPromise = (async () => {
-      await initSatori(yogaWasm);
+      await initSatori(layoutWasm);
       await initWasm(resvgWasm);
     })();
   }
