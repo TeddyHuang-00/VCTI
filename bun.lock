@@ -6,6 +6,7 @@
       "name": "vcti",
       "devDependencies": {
         "@biomejs/biome": "2.6.12",
+        "playwright-core": "1.66.1",
       },
     },
     "apps/miniapp": {
@@ -1874,6 +1875,8 @@
     "pirates": ["pirates@4.0.7", "", {}, "sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA=="],
 
     "platform": ["platform@1.3.6", "", {}, "sha512-fnWVljUchTro6RiCFvCXBbNhJc2NijN7oIQxbwsyL0buWJPG85v81ehlHI9fXrJsMNgTofEoWIQeClKpgxFLrg=="],
+
+    "playwright-core": ["playwright-core@1.66.1", "", { "bin": { "playwright-core": "cli.js" } }, "sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg=="],
 
     "plist": ["plist@6.0.2", "", { "dependencies": { "@xmldom/xmldom": "^0.9.10", "xmlbuilder": "^15.1.1" } }, "sha512-aKZHkFibXSf4PM8QD33bb9yTkGGnQR90J1qxpnBwENJDrBH0AuD7S0BUk97Dwxles9V8El94exx0mG4pRxCxmA=="],
 

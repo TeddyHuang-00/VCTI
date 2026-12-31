@@ -86,6 +86,15 @@ jobs:
         env:
           # Env vars for web build
           PUBLIC_SITE_URL: https://example.github.io
-          PUBLIC_BASE_PATH: /
+          PUBLIC_BASE_PATH: /VCTI/
           # Env vars for miniapp build
           TARO_APP_ID: test-app-id
+      - name: Build the browser version of the miniapp
+        if: matrix.app == 'miniapp'
+        run: just build-h5
+      - name: Exercise the built questionnaire and download a report
+        env:
+          PUBLIC_BASE_PATH: /VCTI/
+        run: |
+          bun run playwright-core install --only-shell chromium
+          node scripts/smoke.mjs ${{ matrix.app }}
