@@ -77,8 +77,6 @@ export interface PersonalityProfile {
   englishName: string;
   summary: string;
   quote: string;
-  hashtags: string[];
-  vibeLabel: string;
   imageName: string;
   isEasterEgg?: boolean;
 }
