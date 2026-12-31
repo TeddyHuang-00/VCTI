@@ -55,7 +55,9 @@
 .btn-save {
   color: #000;
   background: rgba(245, 242, 239, 0.8);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(78, 50, 23, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 6px 16px rgba(78, 50, 23, 0.04);
 }
 
 .btn-copy {
@@ -70,7 +72,9 @@
   color: #000;
   background: rgba(245, 242, 239, 0.8);
   border-radius: 9999px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(78, 50, 23, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 6px 16px rgba(78, 50, 23, 0.04);
   border: none;
   line-height: 1.4;
 
@@ -83,7 +87,9 @@
   background: #fff;
   border-radius: 20px;
   padding: 20px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 4px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 4px 4px rgba(0, 0, 0, 0.04);
 }
 
 .profile-section {
@@ -324,7 +330,9 @@
   text-align: center;
   background: #fff;
   border-radius: 20px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 4px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 4px 4px rgba(0, 0, 0, 0.04);
 
   &__title {
     display: block;
