@@ -2,42 +2,54 @@
   <title>战战兢兢的模仿者</title>
   <defs>
     <linearGradient id="skin" x2=".85" y2=".7">
-      <stop stop-color="#dc684d"/>
-      <stop offset=".55" stop-color="#ffb579"/>
-      <stop offset="1" stop-color="#ffda99"/>
-    </linearGradient>
-    <linearGradient id="metal" x2=".85" y2=".7">
-      <stop stop-color="#8ab5ce"/>
-      <stop offset=".55" stop-color="#def3f4"/>
-      <stop offset="1" stop-color="#b6d5db"/>
+      <stop stop-color="#c96043"/>
+      <stop offset=".55" stop-color="#ffb475"/>
+      <stop offset="1" stop-color="#ffd697"/>
     </linearGradient>
     <linearGradient id="dark" x2=".85" y2=".7">
       <stop stop-color="#111c30"/>
       <stop offset=".55" stop-color="#29405b"/>
       <stop offset="1" stop-color="#42627b"/>
     </linearGradient>
+    <linearGradient id="steel" x2=".85" y2=".7">
+      <stop stop-color="#607e9b"/>
+      <stop offset=".55" stop-color="#b1d5de"/>
+      <stop offset="1" stop-color="#e7faf7"/>
+    </linearGradient>
+    <linearGradient id="navy" x2=".85" y2=".7">
+      <stop stop-color="#0e1b2f"/>
+      <stop offset=".55" stop-color="#203445"/>
+      <stop offset="1" stop-color="#415975"/>
+    </linearGradient>
   </defs>
-  <ellipse fill="#213855" cx="126" cy="233" rx="97" ry="8" opacity=".10"/>
+  <ellipse fill="#142c45" cx="124" cy="232" rx="83" ry="6" opacity=".09"/>
   <path fill="none" stroke="#69bdce" stroke-width="4.5" d="M22 68L11 62M20 100L9 99M22 137L12 146"/>
   <path fill="url(#dark)" d="M55 92L25 74 32 95 47 111 14 121 31 129 87 111 92 89Z"/>
-  <path fill="url(#dark)" d="M76 94L117 100 135 113 158 146 182 136 186 156 152 172 129 149 122 191 44 205 46 123Z"/>
-  <path fill="#182939" d="M50 185L86 121 114 129 78 172 89 191Z"/>
-  <path fill="#425d70" d="M130 119L159 145 172 142 164 153 153 157Z"/>
+  <path fill="url(#navy)" d="M77 94L116 99 135 113 158 145 183 136 184 152 160 170Q153 176 143 167L130 150 123 191 44 205 46 123Z"/>
+  <path fill="#101c2c" d="M50 185L86 121 114 129 78 172 89 191Z"/>
+  <path fill="#40566c" d="M133 118L158 145 172 142 163 154 153 156Z"/>
+  <path fill="#2a435b" d="M121 125L131 136 119 172 81 184 96 151Z"/>
+  <path fill="#182637" d="M75 159L111 145 91 166 109 168 79 192Z"/>
   <path fill="#101e2d" d="M60 108L87 93 125 104 130 125 102 144 72 129Z"/>
   <path fill="#2a4051" d="M54 105L79 100 100 120 125 123 101 135 72 126Z"/>
   <g transform="rotate(5 98 84)">
-    <path fill="url(#dark)" d="M54 55L67 24 118 20 149 40 155 81 134 114 103 126 63 109 49 88Z"/>
-    <path fill="#3a5067" d="M68 25L118 20 148 41 88 48Z"/>
-    <path fill="#142436" d="M91 54L149 48 153 81 139 98 93 86Z"/>
-    <path fill="url(#skin)" d="M90 62L119 68 148 60 146 86 120 95 96 88Z"/>
-    <path fill="none" stroke="#292333" stroke-width="3.3" d="M97 67L111 73M131 72L143 65"/>
+    <path fill="#101c2a" d="M54 56L67 24 118 20 147 37 154 82 135 113 103 128 63 109 48 88Z"/>
+    <path fill="url(#navy)" d="M52 55L67 24 118 20Q137 26 147 39L153 80 133 111 103 125 66 106 49 86Z"/>
+    <path fill="#3a5067" d="M67 24L118 20 147 39 89 48Z"/>
+    <path fill="#49627a" d="M68 25L117 20 100 30 78 34Z"/>
+    <path fill="#23394d" d="M50 58L69 30 86 54 72 92 52 79Z"/>
+    <path fill="#101e2d" d="M87 54L147 45 153 81 139 98 93 86Z"/>
+    <path fill="url(#skin)" d="M90 60L117 68 147 59 146 86 120 95 96 88Z"/>
+    <path fill="#d67953" d="M91 62L105 75 110 86 95 88Z"/>
+    <path fill="none" stroke="#342231" stroke-width="3.5" d="M97 66L111 72M131 72L143 65"/>
     <ellipse fill="#292333" cx="108" cy="79" rx="3.2" ry="5"/>
     <ellipse fill="#292333" cx="137" cy="78" rx="3.1" ry="5"/>
     <ellipse fill="#f9fcff" cx="109" cy="77" rx="1" ry="1"/>
     <ellipse fill="#f9fcff" cx="138" cy="76" rx="1" ry="1"/>
-    <path fill="url(#metal)" d="M83 86L117 85 151 87 143 105 130 117 104 114 90 104Z"/>
-    <path fill="#fafcf9" d="M111 87L148 88 139 102 108 108Z"/>
-    <path fill="#cfe3e5" d="M112 104L145 93 139 103 110 108Z"/>
+    <path fill="#6f92a2" d="M82 87L119 86 151 90 142 109 130 119 104 115 91 107Z"/>
+    <path fill="url(#steel)" d="M82 87L117 87 151 90 143 106 130 118 104 114 90 104Z"/>
+    <path fill="#f3ffff" d="M111 89L148 91 139 102 108 108Z"/>
+    <path fill="#cae9ec" d="M112 103L146 96 139 103 110 108Z"/>
   </g>
   <g transform="rotate(16 203 131)">
     <path fill="#bdd0d2" d="M175 88H222L238 104V173H175Z"/>
@@ -89,10 +101,12 @@
       <rect fill="#45e7e7" x="92.8" y="30" width="10" height="8" rx="1.5"/>
     </g>
   </g>
-  <path fill="#16253a" d="M65 119L45 123 26 165 35 180 62 195 73 180 53 159Z"/>
-  <path fill="#31485e" d="M62 114L47 125 27 163 40 171 57 155Z"/>
-  <path fill="#496174" d="M29 165L51 157 76 180 65 193Z"/>
-  <path fill="#142337" d="M62 185L70 173 86 175 100 186 100 196 90 201 75 199 63 193Z"/>
-  <path fill="#3b5162" d="M64 185L71 175 84 176 97 186 98 192 94 194 89 189 93 196 89 198 83 196 79 197 66 191Z"/>
+  <path fill="#142536" d="M64 112L44 127 26 156Q22 169 32 178L62 195 73 180 53 159 75 132Z"/>
+  <path fill="url(#navy)" d="M63 112L45 127 26 155 27 165 42 170 59 154 73 131Z"/>
+  <path fill="#304861" d="M60 118L47 128 28 158 39 164Z"/>
+  <path fill="#4c6479" d="M27 164L51 157 76 181 65 193Z"/>
+  <path fill="#384f67" d="M27 164L60 179 65 193 40 182Z"/>
+  <path fill="#122335" d="M62 185L70 173 86 175 100 186 100 196 90 201 75 199 63 193Z"/>
+  <path fill="#3c5269" d="M64 185L71 175 84 176 97 186 98 192 94 194 89 189 93 196 89 198 83 196 79 197 66 191Z"/>
   <path fill="none" stroke="#1c3041" stroke-width="1.7" d="M80 189L85 196M89 190L86 186"/>
 </svg>
