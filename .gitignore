@@ -4,7 +4,7 @@ dist/
 .astro/
 node_modules/
 apps/web/public/fonts/*.ttf
-apps/web/public/archetypes/*.png
+apps/web/public/archetypes/
 apps/miniapp/src/assets/archetypes/
 .cache/
 .env

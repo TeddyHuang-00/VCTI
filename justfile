@@ -16,9 +16,6 @@ XIHEI_PUBLIC_FILE := PUBLIC_FONT_DIR / XIHEI_FONT_FILE
 WENKAI_CACHE_EXISTS := path_exists(WENKAI_CACHE_FILE)
 XIHEI_CACHE_EXISTS := path_exists(XIHEI_CACHE_FILE)
 
-ASSETS_SRC := "assets"
-WEB_PUBLIC := WEB_ROOT / "public"
-MINIAPP_ASSETS := MINIAPP_ROOT / "src" / "assets"
 
 WEB_BUN := "bun run --cwd " + WEB_ROOT + " --bun"
 MINIAPP_BUN := "bun run --cwd " + MINIAPP_ROOT + " --bun"
@@ -36,10 +33,8 @@ MINIAPP_BUN := "bun run --cwd " + MINIAPP_ROOT + " --bun"
     cp {{ XIHEI_CACHE_FILE }} {{ XIHEI_PUBLIC_FILE }}
 
 [group("util")]
-@assets:
-    mkdir -p {{ WEB_PUBLIC }}/archetypes {{ MINIAPP_ASSETS }}/archetypes
-    cp {{ ASSETS_SRC }}/archetypes/*.png {{ WEB_PUBLIC }}/archetypes/
-    cp {{ ASSETS_SRC }}/archetypes/*.png {{ MINIAPP_ASSETS }}/archetypes/
+@assets: install
+    bun apps/miniapp/scripts/assets.ts
 
 [group("util")]
 @font-version:

@@ -307,7 +307,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "AI 生成的代码？那是技术债务的种子。",
     hashtags: ["#纯手工代码", "#反AI阵线"],
     vibeLabel: "冷静、克制、极度手工",
-    imageName: "MDRC.png",
+    imageName: "MDRC.svg",
   },
   MDRP: {
     code: "MDRP",
@@ -317,7 +317,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "优雅与可靠，是我的底线。",
     hashtags: ["#工程美学", "#质量至上"],
     vibeLabel: "稳健交付派",
-    imageName: "MDRP.png",
+    imageName: "MDRP.svg",
   },
   MDJC: {
     code: "MDJC",
@@ -327,7 +327,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "AI 写的代码太啰嗦，我十行能搞定它五十行。",
     hashtags: ["#反冗余", "#野生高手"],
     vibeLabel: "手写快刀流",
-    imageName: "MDJC.png",
+    imageName: "MDJC.svg",
   },
   MDJP: {
     code: "MDJP",
@@ -337,7 +337,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "能跑就行，又不是不能用。",
     hashtags: ["#YOLO手工", "#莽夫流"],
     vibeLabel: "手动疾跑流",
-    imageName: "MDJP.png",
+    imageName: "MDJP.svg",
   },
   ADRC: {
     code: "ADRC",
@@ -347,7 +347,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "我是大脑，AI 是手指。",
     hashtags: ["#AI指挥官", "#架构主导"],
     vibeLabel: "高控制 AI 流",
-    imageName: "ADRC.png",
+    imageName: "ADRC.svg",
   },
   ADRP: {
     code: "ADRP",
@@ -357,7 +357,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "效率就是一切，AI 让我的想法秒变现实。",
     hashtags: ["#量产代码", "#效率狂魔"],
     vibeLabel: "高效流水线",
-    imageName: "ADRP.png",
+    imageName: "ADRP.svg",
   },
   ADJC: {
     code: "ADJC",
@@ -367,7 +367,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "原理我都懂，AI 只是替我打字。",
     hashtags: ["#信任AI", "#高阶玩家"],
     vibeLabel: "高阶放权派",
-    imageName: "ADJC.png",
+    imageName: "ADJC.svg",
   },
   ADJP: {
     code: "ADJP",
@@ -377,7 +377,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "代码是手段，产品是目的。",
     hashtags: ["#高产", "#Prompt之神"],
     vibeLabel: "Prompt 生产流",
-    imageName: "ADJP.png",
+    imageName: "ADJP.svg",
   },
   AVRC: {
     code: "AVRC",
@@ -387,7 +387,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "我虽然不懂，但我会测。",
     hashtags: ["#焦虑测试", "#AI驯化"],
     vibeLabel: "焦虑修正流",
-    imageName: "AVRC.png",
+    imageName: "AVRC.svg",
   },
   AVRP: {
     code: "AVRP",
@@ -397,7 +397,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "每次 Prompt 调整都是一次化学实验。",
     hashtags: ["#炼金术", "#测试驱动Vibe"],
     vibeLabel: "提示词实验流",
-    imageName: "AVRP.png",
+    imageName: "AVRP.svg",
   },
   AVJC: {
     code: "AVJC",
@@ -407,7 +407,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "代码要像诗一样，有呼吸感。",
     hashtags: ["#代码美学", "#氛围编程"],
     vibeLabel: "审美导向流",
-    imageName: "AVJC.png",
+    imageName: "AVJC.svg",
   },
   AVJP: {
     code: "AVJP",
@@ -417,7 +417,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "我不知道什么是 DNS，但我的网站 vibes 对了。",
     hashtags: ["#YOLO", "#VibeCoding", "#赛博顶真"],
     vibeLabel: "纯 Vibe 交付流",
-    imageName: "AVJP.png",
+    imageName: "AVJP.svg",
   },
   MVRC: {
     code: "MVRC",
@@ -427,7 +427,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "我该信 AI 还是信自己？",
     hashtags: ["#新手焦虑", "#文档地狱"],
     vibeLabel: "焦虑学习流",
-    imageName: "MVRC.png",
+    imageName: "MVRC.svg",
   },
   MVRP: {
     code: "MVRP",
@@ -437,7 +437,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "敲一遍，应该就能记住吧？",
     hashtags: ["#模仿学习", "#笨办法"],
     vibeLabel: "低风险模仿流",
-    imageName: "MVRP.png",
+    imageName: "MVRP.svg",
   },
   MVJC: {
     code: "MVJC",
@@ -447,7 +447,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "框架都是噱头，原生最可靠。",
     hashtags: ["#原生至上", "#极简伪装"],
     vibeLabel: "极简保守流",
-    imageName: "MVJC.png",
+    imageName: "MVJC.svg",
   },
   MVJP: {
     code: "MVJP",
@@ -457,7 +457,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "为什么 AI 就是不懂我？",
     hashtags: ["#Vibe失败", "#痛苦摸索"],
     vibeLabel: "探索试错流",
-    imageName: "MVJP.png",
+    imageName: "MVJP.svg",
   },
   SING: {
     code: "SING",
@@ -467,7 +467,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "键盘只是低带宽接口。",
     hashtags: ["#意识流开发", "#人机融合"],
     vibeLabel: "终局融合态",
-    imageName: "SING.png",
+    imageName: "SING.svg",
     isEasterEgg: true,
   },
   BUG: {
@@ -478,7 +478,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "先上线，Bug 会自己暴露。",
     hashtags: ["#高危交付", "#队友噩梦"],
     vibeLabel: "高风险混沌态",
-    imageName: "BUG.png",
+    imageName: "BUG.svg",
     isEasterEgg: true,
   },
   LEGEND: {
@@ -489,7 +489,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "速度与严谨，不冲突。",
     hashtags: ["#神级开发者", "#双修成功"],
     vibeLabel: "神话级形态",
-    imageName: "LGND.png",
+    imageName: "LGND.svg",
     isEasterEgg: true,
   },
   VOID: {
@@ -500,7 +500,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "提交或不提交，都不会改变宇宙热寂。",
     hashtags: ["#全中立", "#选择困难"],
     vibeLabel: "零点态",
-    imageName: "VOID.png",
+    imageName: "VOID.svg",
     isEasterEgg: true,
   },
   HALL: {
@@ -511,7 +511,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "基础设施会感受到我的诚意。",
     hashtags: ["#高氛围", "#低解释性"],
     vibeLabel: "高幻觉态",
-    imageName: "HALL.png",
+    imageName: "HALL.svg",
     isEasterEgg: true,
   },
   SUDO: {
@@ -522,7 +522,7 @@ export const personalityProfiles: Record<ResultCode, PersonalityProfile> = {
     quote: "权限够高，现实会让路。",
     hashtags: ["#重启大法", "#权限流"],
     vibeLabel: "特权修复流",
-    imageName: "SUDO.png",
+    imageName: "SUDO.svg",
     isEasterEgg: true,
   },
 };

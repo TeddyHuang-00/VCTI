@@ -146,7 +146,7 @@ function ExpandableDetail({
 }
 
 function getImagePath(imageName: string) {
-  return `/assets/archetypes/${imageName}`;
+  return `/assets/archetypes/${imageName.replace(/\.svg$/, ".png")}`;
 }
 
 export default function ResultPage() {
