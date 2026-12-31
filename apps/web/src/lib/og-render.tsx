@@ -10,7 +10,8 @@ const require = createRequire(import.meta.url);
 const layoutWasmPath = require.resolve("satori/layout.wasm");
 const resvgWasmPath = require.resolve("@resvg/resvg-wasm/index_bg.wasm");
 const sansFontPath = join(process.cwd(), "public/fonts/LXGWNeoXiHei-Regular.ttf");
-const serifFontPath = join(process.cwd(), "public/fonts/LXGWWenKai-Regular.ttf");
+// WenKai is only used at build time. Keep it out of the static site.
+const serifFontPath = join(process.cwd(), "../../.cache/fonts/LXGWWenKai-Regular.ttf");
 
 let engineInitPromise: Promise<void> | null = null;
 let fontDataPromise: Promise<{ sans: ArrayBuffer; serif: ArrayBuffer }> | null = null;

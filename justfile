@@ -11,11 +11,9 @@ WENKAI_FONT_FILE := "LXGWWenKai-Regular.ttf"
 XIHEI_FONT_FILE := "LXGWNeoXiHei-Regular.ttf"
 WENKAI_CACHE_FILE := FONT_CACHE_DIR / WENKAI_FONT_FILE
 XIHEI_CACHE_FILE := FONT_CACHE_DIR / XIHEI_FONT_FILE
-WENKAI_PUBLIC_FILE := PUBLIC_FONT_DIR / WENKAI_FONT_FILE
 XIHEI_PUBLIC_FILE := PUBLIC_FONT_DIR / XIHEI_FONT_FILE
 WENKAI_CACHE_EXISTS := path_exists(WENKAI_CACHE_FILE)
 XIHEI_CACHE_EXISTS := path_exists(XIHEI_CACHE_FILE)
-
 
 WEB_BUN := "bun run --cwd " + WEB_ROOT + " --bun"
 MINIAPP_BUN := "bun run --cwd " + MINIAPP_ROOT + " --bun"
@@ -26,10 +24,9 @@ MINIAPP_BUN := "bun run --cwd " + MINIAPP_ROOT + " --bun"
 @font:
     mkdir -p {{ FONT_CACHE_DIR }} {{ PUBLIC_FONT_DIR }}
     {{ WENKAI_CACHE_EXISTS }} || \
-        curl -L https://github.com/lxgw/LxgwWenKai/releases/download/v{{ WENKAI_VERSION }}/LXGWWenKai-Regular.ttf -o {{ WENKAI_CACHE_FILE }}
+        curl -fL --retry 2 --remove-on-error https://github.com/lxgw/LxgwWenKai/releases/download/v{{ WENKAI_VERSION }}/LXGWWenKai-Regular.ttf -o {{ WENKAI_CACHE_FILE }}
     {{ XIHEI_CACHE_EXISTS }} || \
-        curl -L https://github.com/lxgw/LxgwNeoXiHei/releases/download/v{{ XIHEI_VERSION }}/LXGWNeoXiHei.ttf -o {{ XIHEI_CACHE_FILE }}
-    cp {{ WENKAI_CACHE_FILE }} {{ WENKAI_PUBLIC_FILE }}
+        curl -fL --retry 2 --remove-on-error https://github.com/lxgw/LxgwNeoXiHei/releases/download/v{{ XIHEI_VERSION }}/LXGWNeoXiHei.ttf -o {{ XIHEI_CACHE_FILE }}
     cp {{ XIHEI_CACHE_FILE }} {{ XIHEI_PUBLIC_FILE }}
 
 [group("util")]
@@ -54,13 +51,21 @@ MINIAPP_BUN := "bun run --cwd " + MINIAPP_ROOT + " --bun"
 @cache-clean-font:
     rm -rf {{ FONT_CACHE_DIR }}
 
+[group("util")]
+test:
+    bun test packages/shared
+
+[group("util")]
+check: check-web check-miniapp test
+    bun run lint
+
 # ---------- web ----------
 
 [group("web")]
 format-web: install
     {{ WEB_BUN }} biome format
-    {{ WEB_BUN }} rustywind --check-formatted ./content ./{{ WEB_ROOT }}/src
-    {{ WEB_BUN }} rustywind --check-formatted --custom-regex "@apply ([_a-zA\.-Z0-9\s\-:\[\]]+?);" ./{{ WEB_ROOT }}/src
+    {{ WEB_BUN }} rustywind --check-formatted ./src
+    {{ WEB_BUN }} rustywind --check-formatted --custom-regex "@apply ([_a-zA\.-Z0-9\s\-:\[\]]+?);" ./src
 
 [group("web")]
 check-web: install font assets format-web
@@ -89,8 +94,8 @@ sync-web: install
 
 [group("web")]
 fix-web:
-    {{ WEB_BUN }} rustywind --write ./content ./{{ WEB_ROOT }}/src
-    {{ WEB_BUN }} rustywind --write --custom-regex "@apply ([_a-zA\.-Z0-9\s\-:\[\]]+?);" ./{{ WEB_ROOT }}/src
+    {{ WEB_BUN }} rustywind --write ./src
+    {{ WEB_BUN }} rustywind --write --custom-regex "@apply ([_a-zA\.-Z0-9\s\-:\[\]]+?);" ./src
     {{ WEB_BUN }} biome format --write
     {{ WEB_BUN }} biome check --write
     {{ WEB_BUN }} biome lint --write

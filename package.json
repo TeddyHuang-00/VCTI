@@ -8,19 +8,21 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "bun run --cwd apps/web --bun astro dev",
-    "dev:web": "bun run --cwd apps/web --bun astro dev",
-    "dev:miniapp": "bun run --cwd apps/miniapp --bun taro build --type h5 --watch",
-    "build": "bun run --cwd apps/web --bun astro build",
-    "build:web": "bun run --cwd apps/web --bun astro build",
-    "build:miniapp": "bun run --cwd apps/miniapp --bun taro build --type weapp",
+    "dev": "just dev-web",
+    "dev:web": "just dev-web",
+    "dev:miniapp": "just dev-miniapp",
+    "build": "just build-web",
+    "build:web": "just build-web",
+    "build:miniapp": "just build-miniapp",
     "preview": "bun run --cwd apps/web --bun astro preview",
-    "check": "bun run --cwd apps/web --bun check",
-    "check:web": "bun run --cwd apps/web --bun check",
-    "check:miniapp": "bun run --cwd apps/miniapp --bun taro build --type weapp",
+    "check": "just check-web",
+    "check:web": "just check-web",
+    "check:miniapp": "just check-miniapp",
     "lint": "bun run biome check .",
     "format": "bun run biome format --write .",
-    "validate": "bun run check && bun run lint"
+    "validate": "just check",
+    "build:h5": "just build-h5",
+    "test": "bun test packages/shared"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
