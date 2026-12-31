@@ -18,7 +18,9 @@
     color: #000;
     background: rgba(245, 242, 239, 0.8);
     border-radius: 9999px;
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(78, 50, 23, 0.04);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.05),
+      0 6px 16px rgba(78, 50, 23, 0.04);
   }
 
   &__title {
@@ -45,7 +47,9 @@
   background: #fff;
   border-radius: 20px;
   padding: 16px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 4px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 4px 4px rgba(0, 0, 0, 0.04);
 
   &__header {
     display: flex;
@@ -108,7 +112,9 @@
   color: #000;
   background: rgba(245, 242, 239, 0.8);
   border-radius: 9999px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(78, 50, 23, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 6px 16px rgba(78, 50, 23, 0.04);
   border: none;
   line-height: 1.4;
   min-width: 0;
@@ -130,7 +136,9 @@
   color: #000 !important;
   background: #fff !important;
   border-radius: 9999px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 4px 4px rgba(0, 0, 0, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 4px 4px rgba(0, 0, 0, 0.04);
   border: none;
   text-align: center;
   line-height: 1.4;

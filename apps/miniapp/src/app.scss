@@ -1,3 +1,4 @@
+/* biome-ignore lint/correctness/noUnknownTypeSelector: WeChat uses page as the root element. */
 page {
   --color-bg: #f5f2ef;
   --color-white: #ffffff;
@@ -9,8 +10,13 @@ page {
   --color-stone: #f5f2ef;
 
   background-color: var(--color-bg);
-  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue",
-    "Microsoft YaHei", sans-serif;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    "Helvetica Neue",
+    "Microsoft YaHei",
+    sans-serif;
   color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   font-size: 16px;
