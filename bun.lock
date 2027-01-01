@@ -18,7 +18,7 @@
         "@tarojs/plugin-platform-h5": "4.3.3",
         "@tarojs/plugin-platform-weapp": "4.4.0",
         "@tarojs/react": "4.4.0",
-        "@tarojs/runtime": "4.3.3",
+        "@tarojs/runtime": "4.4.0",
         "@tarojs/shared": "4.3.3",
         "@tarojs/taro": "4.3.3",
         "@vcti/shared": "workspace:*",
@@ -608,8 +608,6 @@
 
     "@tailwindcss/vite": ["@tailwindcss/vite@4.3.5", "", { "dependencies": { "@tailwindcss/node": "4.3.5", "@tailwindcss/oxide": "4.3.5", "tailwindcss": "4.3.5" }, "peerDependencies": { "vite": "^5.2.0 || ^6 || ^7 || ^8" } }, "sha512-BCNiY0a1ZjdOHVqw7kyb7U72BwfMF3dfUuN+tQsLWky/J5JOI/r7abibglXfygrZhVO/3u3V+E25kkKTeMkXaQ=="],
 
-    "@tarojs/api": ["@tarojs/api@4.3.3", "", { "peerDependencies": { "@tarojs/runtime": "4.3.3", "@tarojs/shared": "4.3.3" } }, "sha512-JW/3dZYEutz5nbUTxJWTVE/vLTdqM1w7l2RmV4S0jxz9yxAQbzl3glSIG78ps2Lk/f/+kX6ZPIKPLe7GDF+99g=="],
-
     "@tarojs/binding": ["@tarojs/binding@4.4.0", "", { "dependencies": { "@napi-rs/triples": "1.2.0" }, "optionalDependencies": { "@tarojs/binding-darwin-arm64": "4.4.0", "@tarojs/binding-darwin-x64": "4.4.0", "@tarojs/binding-linux-arm64-gnu": "4.4.0", "@tarojs/binding-linux-x64-gnu": "4.4.0", "@tarojs/binding-win32-x64-msvc": "4.4.0" }, "hasInstallScript": true }, "sha512-zqi4BJQd1pgPh/Ek4pTezgYTMC0HkO5seIy47Z7qJkd5PiHb3AlPCjZw8i0C8J3mOA7ZHdEgq5lvMuCCO8DY2A=="],
 
     "@tarojs/binding-darwin-arm64": ["@tarojs/binding-darwin-arm64@4.4.0", "", { "os": "darwin", "cpu": "arm64" }, "sha512-f+EwxggbYH1flox2kkwQNwDXeKVkvfqnw/aH2c6QNHqqMx9y8JZU80H/dKzG+U0fz3DNguOR/ud4qhwI5OH1aQ=="],
@@ -684,11 +682,9 @@
 
     "@tarojs/react": ["@tarojs/react@4.4.0", "", { "dependencies": { "@tarojs/runtime": "4.4.0", "@tarojs/shared": "4.4.0", "react-reconciler": "0.29.0" }, "peerDependencies": { "react": "^18" } }, "sha512-0qD2asjfeFDDaK6hHJEWsfSeUe4osbnn6EySraemQRmQtLUa42RBJgnWeVjNE/eGW7dYIEAKCnlvq3ChWEzItQ=="],
 
-    "@tarojs/router": ["@tarojs/router@4.3.3", "", { "dependencies": { "dingtalk-jsapi": "~2.15.2", "history": "^5.3.0", "mobile-detect": "^1.4.2", "query-string": "^9.0.0", "tslib": "^2.6.2", "universal-router": "^9.2.0" }, "peerDependencies": { "@tarojs/runtime": "4.3.3", "@tarojs/shared": "4.3.3", "@tarojs/taro": "4.3.3" } }, "sha512-PKcz7/m+Nm37ZnLxHPNg7HwoBYzDIIwfARRuElMtW8+gX0BlxnXdJwnvaUGMO3XEDsHYYqFI78syplI1J373PA=="],
-
     "@tarojs/runner-utils": ["@tarojs/runner-utils@4.3.3", "", { "dependencies": { "@tarojs/helper": "4.3.3", "rollup": "^3.29.4", "scss-bundle": "^3.1.2" } }, "sha512-rYvdjO9tcqDaX4+qWVBHllYYN7VxjbZ28hnpzfrVAuSOiQj1pITUMyzDtD9gVbeBpfjks4Y5P4u5oYf/Q0UVfQ=="],
 
-    "@tarojs/runtime": ["@tarojs/runtime@4.3.3", "", { "dependencies": { "@tarojs/shared": "4.3.3", "tslib": "^2.6.2" } }, "sha512-uMANH0YKakU3uy3bVYiSrauZyA6AV7mADyvoJKiJQ3JWjYggNzecHgn8VRs+Py/7hPpORA92JaqOv84yo8DcBg=="],
+    "@tarojs/runtime": ["@tarojs/runtime@4.4.0", "", { "dependencies": { "@tarojs/shared": "4.4.0", "tslib": "^2.6.3" } }, "sha512-H7PTqmplCRlDaIyQaUyFjzmnIpwPyfqGZ4JmM2aQBGDvsynYF6xiXpgaD71eUc+Xwm/ZOBSWfL2v6L8TxBaykA=="],
 
     "@tarojs/service": ["@tarojs/service@4.4.0", "", { "dependencies": { "@tarojs/helper": "4.4.0", "@tarojs/runner-utils": "4.4.0", "@tarojs/shared": "4.4.0", "joi": "^17.13.9", "lodash": "^4.18.0", "ora": "^5.4.1", "resolve": "^1.22.8", "tapable": "^2.2.1", "webpack-merge": "^5.10.0" } }, "sha512-ygJoMJCabb8LaYUPCoiGfpxy9b6dJ+T1/sffzdrqgpnvNb7cY3sCdQnYleamya1/kuPr7cu5N3C4pgFjq35yYw=="],
 
@@ -2652,6 +2648,8 @@
 
     "@tarojs/cli/@tarojs/shared": ["@tarojs/shared@4.4.0", "", {}, "sha512-npUQqnXCs0RpcqLhXMbl84Nq5BWAll5ueWOpwrMTJWcRgGNoqzNgZFxkUu4tmoozqoD5Iee0Mej8C4kffMz/lg=="],
 
+    "@tarojs/components/@tarojs/runtime": ["@tarojs/runtime@4.3.3", "", { "dependencies": { "@tarojs/shared": "4.3.3", "tslib": "^2.6.2" } }, "sha512-uMANH0YKakU3uy3bVYiSrauZyA6AV7mADyvoJKiJQ3JWjYggNzecHgn8VRs+Py/7hPpORA92JaqOv84yo8DcBg=="],
+
     "@tarojs/components-react/@babel/runtime": ["@babel/runtime@7.29.20", "", {}, "sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ=="],
 
     "@tarojs/helper/@babel/core": ["@babel/core@7.29.6", "", { "dependencies": { "@babel/code-frame": "^7.29.0", "@babel/generator": "^7.29.6", "@babel/helper-compilation-targets": "^7.28.6", "@babel/helper-module-transforms": "^7.28.6", "@babel/helpers": "^7.29.2", "@babel/parser": "^7.29.3", "@babel/template": "^7.28.6", "@babel/traverse": "^7.29.0", "@babel/types": "^7.29.0", "@jridgewell/remapping": "^2.3.5", "convert-source-map": "^2.0.0", "debug": "^4.1.0", "gensync": "^1.0.0-beta.2", "json5": "^2.2.3", "semver": "^6.3.1" } }, "sha512-QdxmAo/ikZqqRGA8s43ww8lcql6naWRvEz0FFrl6MIlc7Gi6TroXnSdWa5U/kq6fzcpqpHesicQxFZIieZbyIA=="],
@@ -2674,11 +2672,15 @@
 
     "@tarojs/plugin-framework-react/@tarojs/helper": ["@tarojs/helper@4.3.3", "", { "dependencies": { "@babel/core": "^7.24.4", "@babel/generator": "^7.24.4", "@babel/parser": "^7.24.4", "@babel/traverse": "^7.24.1", "@babel/types": "^7.24.0", "@swc/core": "1.3.96", "@swc/register": "0.1.10", "ansi-escapes": "^4.3.2", "chalk": "^4.1.2", "chokidar": "^3.6.0", "cross-spawn": "^7.0.3", "debug": "^4.3.4", "dotenv": "^16.4.5", "dotenv-expand": "^11.0.6", "esbuild": "~0.21.0", "find-yarn-workspace-root": "^2.0.0", "fs-extra": "^11.2.0", "lodash": "^4.17.21", "require-from-string": "^2.0.2", "resolve": "^1.22.8", "supports-hyperlinks": "^3.0.0" } }, "sha512-R3L/9BLS05soQKv2IJUGbrbjRzj8UP9M7i+QsXJntZjJolFy6ZGyzRbKLO3om1d8eFHKzldrodB41lv4lGHOFg=="],
 
+    "@tarojs/plugin-framework-react/@tarojs/runtime": ["@tarojs/runtime@4.3.3", "", { "dependencies": { "@tarojs/shared": "4.3.3", "tslib": "^2.6.2" } }, "sha512-uMANH0YKakU3uy3bVYiSrauZyA6AV7mADyvoJKiJQ3JWjYggNzecHgn8VRs+Py/7hPpORA92JaqOv84yo8DcBg=="],
+
     "@tarojs/plugin-framework-react/acorn": ["acorn@8.16.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw=="],
 
     "@tarojs/plugin-platform-h5/@babel/core": ["@babel/core@7.29.0", "", { "dependencies": { "@babel/code-frame": "^7.29.0", "@babel/generator": "^7.29.0", "@babel/helper-compilation-targets": "^7.28.6", "@babel/helper-module-transforms": "^7.28.6", "@babel/helpers": "^7.28.6", "@babel/parser": "^7.29.0", "@babel/template": "^7.28.6", "@babel/traverse": "^7.29.0", "@babel/types": "^7.29.0", "@jridgewell/remapping": "^2.3.5", "convert-source-map": "^2.0.0", "debug": "^4.1.0", "gensync": "^1.0.0-beta.2", "json5": "^2.2.3", "semver": "^6.3.1" } }, "sha512-CGOfOJqWjg2qW/Mb6zNsDm+u5vFQ8DxXfbM09z69p5Z6+mE1ikP2jUXw+j42Pf1XTYED2Rni5f95npYeuwMDQA=="],
 
     "@tarojs/plugin-platform-h5/@tarojs/helper": ["@tarojs/helper@4.3.3", "", { "dependencies": { "@babel/core": "^7.24.4", "@babel/generator": "^7.24.4", "@babel/parser": "^7.24.4", "@babel/traverse": "^7.24.1", "@babel/types": "^7.24.0", "@swc/core": "1.3.96", "@swc/register": "0.1.10", "ansi-escapes": "^4.3.2", "chalk": "^4.1.2", "chokidar": "^3.6.0", "cross-spawn": "^7.0.3", "debug": "^4.3.4", "dotenv": "^16.4.5", "dotenv-expand": "^11.0.6", "esbuild": "~0.21.0", "find-yarn-workspace-root": "^2.0.0", "fs-extra": "^11.2.0", "lodash": "^4.17.21", "require-from-string": "^2.0.2", "resolve": "^1.22.8", "supports-hyperlinks": "^3.0.0" } }, "sha512-R3L/9BLS05soQKv2IJUGbrbjRzj8UP9M7i+QsXJntZjJolFy6ZGyzRbKLO3om1d8eFHKzldrodB41lv4lGHOFg=="],
+
+    "@tarojs/plugin-platform-h5/@tarojs/runtime": ["@tarojs/runtime@4.3.3", "", { "dependencies": { "@tarojs/shared": "4.3.3", "tslib": "^2.6.2" } }, "sha512-uMANH0YKakU3uy3bVYiSrauZyA6AV7mADyvoJKiJQ3JWjYggNzecHgn8VRs+Py/7hPpORA92JaqOv84yo8DcBg=="],
 
     "@tarojs/plugin-platform-h5/@tarojs/service": ["@tarojs/service@4.3.3", "", { "dependencies": { "@tarojs/helper": "4.3.3", "@tarojs/runner-utils": "4.3.3", "@tarojs/shared": "4.3.3", "joi": "^17.12.3", "lodash": "^4.17.21", "ora": "^5.4.1", "resolve": "^1.22.8", "tapable": "^2.2.1", "webpack-merge": "^5.10.0" } }, "sha512-/NVINx+A6gHSWLsQzpnlGa63oe1EAlJqxSBL40xxs5GipnaBwTqrWZ2lNnP8xSz4YLvb5WjLnLG+J8kNZyeA9g=="],
 
@@ -2686,23 +2688,35 @@
 
     "@tarojs/plugin-platform-weapp/@tarojs/shared": ["@tarojs/shared@4.4.0", "", {}, "sha512-npUQqnXCs0RpcqLhXMbl84Nq5BWAll5ueWOpwrMTJWcRgGNoqzNgZFxkUu4tmoozqoD5Iee0Mej8C4kffMz/lg=="],
 
-    "@tarojs/react/@tarojs/runtime": ["@tarojs/runtime@4.4.0", "", { "dependencies": { "@tarojs/shared": "4.4.0", "tslib": "^2.6.3" } }, "sha512-H7PTqmplCRlDaIyQaUyFjzmnIpwPyfqGZ4JmM2aQBGDvsynYF6xiXpgaD71eUc+Xwm/ZOBSWfL2v6L8TxBaykA=="],
-
     "@tarojs/react/@tarojs/shared": ["@tarojs/shared@4.4.0", "", {}, "sha512-npUQqnXCs0RpcqLhXMbl84Nq5BWAll5ueWOpwrMTJWcRgGNoqzNgZFxkUu4tmoozqoD5Iee0Mej8C4kffMz/lg=="],
 
     "@tarojs/runner-utils/@tarojs/helper": ["@tarojs/helper@4.3.3", "", { "dependencies": { "@babel/core": "^7.24.4", "@babel/generator": "^7.24.4", "@babel/parser": "^7.24.4", "@babel/traverse": "^7.24.1", "@babel/types": "^7.24.0", "@swc/core": "1.3.96", "@swc/register": "0.1.10", "ansi-escapes": "^4.3.2", "chalk": "^4.1.2", "chokidar": "^3.6.0", "cross-spawn": "^7.0.3", "debug": "^4.3.4", "dotenv": "^16.4.5", "dotenv-expand": "^11.0.6", "esbuild": "~0.21.0", "find-yarn-workspace-root": "^2.0.0", "fs-extra": "^11.2.0", "lodash": "^4.17.21", "require-from-string": "^2.0.2", "resolve": "^1.22.8", "supports-hyperlinks": "^3.0.0" } }, "sha512-R3L/9BLS05soQKv2IJUGbrbjRzj8UP9M7i+QsXJntZjJolFy6ZGyzRbKLO3om1d8eFHKzldrodB41lv4lGHOFg=="],
+
+    "@tarojs/runtime/@tarojs/shared": ["@tarojs/shared@4.4.0", "", {}, "sha512-npUQqnXCs0RpcqLhXMbl84Nq5BWAll5ueWOpwrMTJWcRgGNoqzNgZFxkUu4tmoozqoD5Iee0Mej8C4kffMz/lg=="],
 
     "@tarojs/service/@tarojs/runner-utils": ["@tarojs/runner-utils@4.4.0", "", { "dependencies": { "@tarojs/helper": "4.4.0", "@tarojs/shared": "4.4.0", "lodash": "^4.18.0", "rollup": "^3.30.0", "scss-bundle": "^3.1.2" }, "peerDependencies": { "autoprefixer": "^10.4.19", "detect-port": "^1.5.1", "html-minifier": "^4.0.0", "jsdom": "^24.0.0", "loader-utils": "^3.2.1", "miniprogram-simulate": "^1.6.1", "ora": "^5.4.1", "picomatch": "^4.0.4", "postcss": "^8", "postcss-html-transform": "4.4.0", "postcss-import": "^16.1.0", "postcss-plugin-constparse": "4.4.0", "postcss-pxtransform": "4.4.0", "postcss-url": "^10.1.3", "sax": "1.2.4", "tapable": "^2.2.1", "vm2": "^3.9.19", "webpack-format-messages": "^3.0.1" }, "optionalPeers": ["autoprefixer", "detect-port", "html-minifier", "jsdom", "loader-utils", "miniprogram-simulate", "ora", "picomatch", "postcss", "postcss-html-transform", "postcss-import", "postcss-plugin-constparse", "postcss-pxtransform", "postcss-url", "sax", "tapable", "vm2", "webpack-format-messages"] }, "sha512-NZUnBG/BWnc3xGZM6ajjRL2fgXDOF8dKu3i3RkFnsl6hY3bm2Da+5MPgCYN6LYTbnlRcXfJgUPifn5xXZIZCcg=="],
 
     "@tarojs/service/@tarojs/shared": ["@tarojs/shared@4.4.0", "", {}, "sha512-npUQqnXCs0RpcqLhXMbl84Nq5BWAll5ueWOpwrMTJWcRgGNoqzNgZFxkUu4tmoozqoD5Iee0Mej8C4kffMz/lg=="],
 
+    "@tarojs/taro/@tarojs/api": ["@tarojs/api@4.3.3", "", { "peerDependencies": { "@tarojs/runtime": "4.3.3", "@tarojs/shared": "4.3.3" } }, "sha512-JW/3dZYEutz5nbUTxJWTVE/vLTdqM1w7l2RmV4S0jxz9yxAQbzl3glSIG78ps2Lk/f/+kX6ZPIKPLe7GDF+99g=="],
+
     "@tarojs/taro/@tarojs/helper": ["@tarojs/helper@4.3.3", "", { "dependencies": { "@babel/core": "^7.24.4", "@babel/generator": "^7.24.4", "@babel/parser": "^7.24.4", "@babel/traverse": "^7.24.1", "@babel/types": "^7.24.0", "@swc/core": "1.3.96", "@swc/register": "0.1.10", "ansi-escapes": "^4.3.2", "chalk": "^4.1.2", "chokidar": "^3.6.0", "cross-spawn": "^7.0.3", "debug": "^4.3.4", "dotenv": "^16.4.5", "dotenv-expand": "^11.0.6", "esbuild": "~0.21.0", "find-yarn-workspace-root": "^2.0.0", "fs-extra": "^11.2.0", "lodash": "^4.17.21", "require-from-string": "^2.0.2", "resolve": "^1.22.8", "supports-hyperlinks": "^3.0.0" } }, "sha512-R3L/9BLS05soQKv2IJUGbrbjRzj8UP9M7i+QsXJntZjJolFy6ZGyzRbKLO3om1d8eFHKzldrodB41lv4lGHOFg=="],
+
+    "@tarojs/taro/@tarojs/runtime": ["@tarojs/runtime@4.3.3", "", { "dependencies": { "@tarojs/shared": "4.3.3", "tslib": "^2.6.2" } }, "sha512-uMANH0YKakU3uy3bVYiSrauZyA6AV7mADyvoJKiJQ3JWjYggNzecHgn8VRs+Py/7hPpORA92JaqOv84yo8DcBg=="],
+
+    "@tarojs/taro-h5/@tarojs/api": ["@tarojs/api@4.3.3", "", { "peerDependencies": { "@tarojs/runtime": "4.3.3", "@tarojs/shared": "4.3.3" } }, "sha512-JW/3dZYEutz5nbUTxJWTVE/vLTdqM1w7l2RmV4S0jxz9yxAQbzl3glSIG78ps2Lk/f/+kX6ZPIKPLe7GDF+99g=="],
+
+    "@tarojs/taro-h5/@tarojs/router": ["@tarojs/router@4.3.3", "", { "dependencies": { "dingtalk-jsapi": "~2.15.2", "history": "^5.3.0", "mobile-detect": "^1.4.2", "query-string": "^9.0.0", "tslib": "^2.6.2", "universal-router": "^9.2.0" }, "peerDependencies": { "@tarojs/runtime": "4.3.3", "@tarojs/shared": "4.3.3", "@tarojs/taro": "4.3.3" } }, "sha512-PKcz7/m+Nm37ZnLxHPNg7HwoBYzDIIwfARRuElMtW8+gX0BlxnXdJwnvaUGMO3XEDsHYYqFI78syplI1J373PA=="],
+
+    "@tarojs/taro-h5/@tarojs/runtime": ["@tarojs/runtime@4.3.3", "", { "dependencies": { "@tarojs/shared": "4.3.3", "tslib": "^2.6.2" } }, "sha512-uMANH0YKakU3uy3bVYiSrauZyA6AV7mADyvoJKiJQ3JWjYggNzecHgn8VRs+Py/7hPpORA92JaqOv84yo8DcBg=="],
 
     "@tarojs/vite-runner/@babel/core": ["@babel/core@7.29.0", "", { "dependencies": { "@babel/code-frame": "^7.29.0", "@babel/generator": "^7.29.0", "@babel/helper-compilation-targets": "^7.28.6", "@babel/helper-module-transforms": "^7.28.6", "@babel/helpers": "^7.28.6", "@babel/parser": "^7.29.0", "@babel/template": "^7.28.6", "@babel/traverse": "^7.29.0", "@babel/types": "^7.29.0", "@jridgewell/remapping": "^2.3.5", "convert-source-map": "^2.0.0", "debug": "^4.1.0", "gensync": "^1.0.0-beta.2", "json5": "^2.2.3", "semver": "^6.3.1" } }, "sha512-CGOfOJqWjg2qW/Mb6zNsDm+u5vFQ8DxXfbM09z69p5Z6+mE1ikP2jUXw+j42Pf1XTYED2Rni5f95npYeuwMDQA=="],
 
     "@tarojs/vite-runner/@rollup/plugin-babel": ["@rollup/plugin-babel@6.1.0", "", { "dependencies": { "@babel/helper-module-imports": "^7.18.6", "@rollup/pluginutils": "^5.0.1" }, "peerDependencies": { "@babel/core": "^7.0.0", "@types/babel__core": "^7.1.9", "rollup": "^1.20.0||^2.0.0||^3.0.0||^4.0.0" }, "optionalPeers": ["@types/babel__core", "rollup"] }, "sha512-dFZNuFD2YRcoomP4oYf+DvQNSUA9ih+A3vUqopQx5EdtPGo3WBnQcI/S8pwpz91UsGfL0HsMSOlaMld8HrbubA=="],
 
     "@tarojs/vite-runner/@tarojs/helper": ["@tarojs/helper@4.3.3", "", { "dependencies": { "@babel/core": "^7.24.4", "@babel/generator": "^7.24.4", "@babel/parser": "^7.24.4", "@babel/traverse": "^7.24.1", "@babel/types": "^7.24.0", "@swc/core": "1.3.96", "@swc/register": "0.1.10", "ansi-escapes": "^4.3.2", "chalk": "^4.1.2", "chokidar": "^3.6.0", "cross-spawn": "^7.0.3", "debug": "^4.3.4", "dotenv": "^16.4.5", "dotenv-expand": "^11.0.6", "esbuild": "~0.21.0", "find-yarn-workspace-root": "^2.0.0", "fs-extra": "^11.2.0", "lodash": "^4.17.21", "require-from-string": "^2.0.2", "resolve": "^1.22.8", "supports-hyperlinks": "^3.0.0" } }, "sha512-R3L/9BLS05soQKv2IJUGbrbjRzj8UP9M7i+QsXJntZjJolFy6ZGyzRbKLO3om1d8eFHKzldrodB41lv4lGHOFg=="],
+
+    "@tarojs/vite-runner/@tarojs/runtime": ["@tarojs/runtime@4.3.3", "", { "dependencies": { "@tarojs/shared": "4.3.3", "tslib": "^2.6.2" } }, "sha512-uMANH0YKakU3uy3bVYiSrauZyA6AV7mADyvoJKiJQ3JWjYggNzecHgn8VRs+Py/7hPpORA92JaqOv84yo8DcBg=="],
 
     "@tarojs/vite-runner/babel-plugin-transform-taroapi": ["babel-plugin-transform-taroapi@4.3.3", "", { "dependencies": { "lodash": "^4.17.21" }, "peerDependencies": { "@babel/core": "^7.0.0" } }, "sha512-hK+8+TRHdWiSp1uGm+NxlsiF5h2/mC3Y6X3SwBdsIl1MckGnQG79B9LO5ASybRHRdq7U5P5Y5GWeOQ8+gzH9fw=="],
 
