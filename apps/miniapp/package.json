@@ -30,7 +30,7 @@
     "@babel/plugin-transform-class-properties": "8.1.5",
     "@babel/runtime": "8.1.8",
     "@tarojs/cli": "4.4.0",
-    "@tarojs/vite-runner": "4.3.3",
+    "@tarojs/vite-runner": "4.4.0",
     "@types/react": "18.3.33",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "4.7.0",
